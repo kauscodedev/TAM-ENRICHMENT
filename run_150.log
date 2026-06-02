@@ -1,0 +1,588 @@
+/Users/kaustubhchauhan/Documents/Claude/Projects/HB Cleaup / Enrichment/spyne-enrichment/.venv/lib/python3.14/site-packages/firecrawl/v2/types.py:979: UserWarning: Field name "json" in "MonitorPageDiff" shadows an attribute in parent "BaseModel"
+  class MonitorPageDiff(BaseModel):
+/Users/kaustubhchauhan/Documents/Claude/Projects/HB Cleaup / Enrichment/spyne-enrichment/.venv/lib/python3.14/site-packages/firecrawl/v2/types.py:994: UserWarning: Field name "json" in "MonitorPageSnapshot" shadows an attribute in parent "BaseModel"
+  class MonitorPageSnapshot(BaseModel):
+2026-05-28 20:36:03,536 INFO Fetched 450 Independent companies (total in scope: 51345)
+2026-05-28 20:36:03,537 INFO To process: 150 | Already done: 50 | In scope: 51345
+2026-05-28 20:36:03,537 INFO   80332108505 — southtacomamazdaoutlet.com
+2026-05-28 20:36:03,537 INFO   80321315546 — lamborghiniphl.com
+2026-05-28 20:36:03,538 INFO   228940836544 — piazzamgmt.com
+2026-05-28 20:36:03,538 INFO   80328516338 — wrightcars.com
+2026-05-28 20:36:03,538 INFO   80283513542 — blackautomotivegroup.com
+2026-05-28 20:36:08,596 INFO   Firecrawl map picked: https://www.blackautomotivegroup.com/contactus.aspx (score=100)
+2026-05-28 20:36:08,884 INFO   Address via page_regex on /
+2026-05-28 20:36:10,394 INFO   Address via page_regex on /
+2026-05-28 20:36:11,100 INFO   Updated 80328516338: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:36:11,101 INFO   80323118803 — villagemotorsinc.com
+2026-05-28 20:36:11,358 INFO   Updated 80321315546: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:36:11,359 INFO   158267204332 — washauto.net
+2026-05-28 20:36:11,634 INFO   Address via schema_org on /
+2026-05-28 20:36:12,753 INFO   Updated 80323118803: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:36:12,754 INFO   80362163943 — gatesautomotive.com
+2026-05-28 20:36:15,594 INFO   Firecrawl map picked: https://www.dagusedcarstacoma.com/contact-us/ (score=100)
+2026-05-28 20:36:25,022 INFO   Address via firecrawl on https://www.blackautomotivegroup.com/contactus.aspx
+2026-05-28 20:36:25,955 INFO   Updated 80283513542: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:36:25,956 INFO   154058439365 — gunthermotorcompany.com
+2026-05-28 20:36:26,279 INFO   Address via firecrawl on https://www.dagusedcarstacoma.com/contact-us/
+2026-05-28 20:36:27,329 INFO   Updated 80332108505: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:36:27,329 INFO   80283513543 — baysideautogroup.com
+2026-05-28 20:36:31,137 INFO   Address via schema_org on /
+2026-05-28 20:36:32,140 INFO   Updated 154058439365: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:36:32,141 INFO   80317717200 — tropicalauto.com.au
+2026-05-28 20:36:32,309 INFO   Firecrawl map picked: https://www.washauto.net/contactus (score=100)
+2026-05-28 20:36:32,439 INFO   Address via page_regex on /
+2026-05-28 20:36:33,379 INFO   Updated 80283513543: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:36:33,379 INFO   80355335923 — jnag.com
+2026-05-28 20:36:45,478 INFO   Address via firecrawl on https://www.washauto.net/contactus
+2026-05-28 20:36:46,449 INFO   Updated 158267204332: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:36:46,449 INFO   228984223456 — laurelautogroup.com
+2026-05-28 20:36:51,173 INFO   Firecrawl map picked: https://www.gatesautomotive.com/contact.htm (score=100)
+2026-05-28 20:36:51,507 INFO   Address via firecrawl on https://piazzamgmt.com
+2026-05-28 20:36:52,026 INFO   Address via page_regex on /
+2026-05-28 20:36:52,279 WARNING Firecrawl map failed for https://tropicalauto.com.au: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 6, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 13s, resets at Thu May 28 2026 15:07:05 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:36:53,030 INFO   Updated 228940836544: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:36:53,031 INFO   80317717202 — iracars.com
+2026-05-28 20:36:53,755 INFO   Updated 228984223456: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:36:53,755 INFO   80341421755 — greendaleautomall.com
+2026-05-28 20:37:00,226 INFO   Address via schema_org on /
+2026-05-28 20:37:01,186 INFO   Updated 80341421755: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:37:01,186 INFO   80333912816 — mikewardautomotive.com
+2026-05-28 20:37:01,746 INFO   Address via firecrawl on https://www.gatesautomotive.com/contact.htm
+2026-05-28 20:37:02,505 WARNING Firecrawl map failed for https://jnag.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 7, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 3s, resets at Thu May 28 2026 15:07:05 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:37:03,515 INFO   Updated 80362163943: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:37:03,515 INFO   80332108510 — stephenscjd.com
+2026-05-28 20:37:06,206 INFO   Address via schema_org on /
+2026-05-28 20:37:07,215 INFO   Updated 80332108510: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:37:07,215 INFO   80328517308 — mangino.com
+2026-05-28 20:37:09,577 INFO   Address via firecrawl on https://tropicalauto.com.au
+2026-05-28 20:37:10,619 INFO   Updated 80317717200: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:37:10,620 INFO   80321315551 — wetzelauto.com
+2026-05-28 20:37:21,452 INFO   Firecrawl map picked: https://www.iracars.com/about-us (score=80)
+2026-05-28 20:37:21,653 INFO   Address via firecrawl on https://jnag.com
+2026-05-28 20:37:22,620 INFO   Updated 80355335923: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:37:22,620 INFO   80362163949 — carolinaautomotive.com
+2026-05-28 20:37:45,864 INFO   Updated 80333912816: ['hs_logo_url']
+2026-05-28 20:37:45,865 INFO   242738424514 — stevinsonauto.com
+2026-05-28 20:37:52,798 INFO   Address via firecrawl on https://www.iracars.com/about-us
+2026-05-28 20:37:54,090 INFO   Updated 80317717202: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:37:54,091 INFO   80332108512 — patrickmotors.com
+2026-05-28 20:37:58,457 INFO   Firecrawl map picked: https://www.wetzelauto.com/contact-us (score=100)
+2026-05-28 20:37:58,884 INFO   Address via firecrawl on https://mangino.com
+2026-05-28 20:37:59,140 INFO   Address via page_regex on /
+2026-05-28 20:38:00,022 INFO   Updated 80332108512: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:00,023 INFO   228159812312 — tommasano.com
+2026-05-28 20:38:00,495 INFO   Updated 80328517308: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:00,495 INFO   80315912909 — westernmotor.com
+2026-05-28 20:38:04,127 INFO   Firecrawl map picked: https://www.carolinaautomotive.com/contact-us (score=100)
+2026-05-28 20:38:11,743 INFO   Address via firecrawl on https://www.wetzelauto.com/contact-us
+2026-05-28 20:38:12,727 INFO   Updated 80321315551: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:12,727 INFO   80341421762 — moyer.com
+2026-05-28 20:38:15,008 INFO   Address via schema_org on /
+2026-05-28 20:38:16,060 INFO   Updated 80341421762: ['hs_logo_url', 'linkedin_company_page', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:16,061 INFO   171952314053 — secorauto.com
+2026-05-28 20:38:20,099 INFO   Address via firecrawl on https://www.carolinaautomotive.com/contact-us
+2026-05-28 20:38:21,019 INFO   Updated 80362163949: ['address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:38:21,019 INFO   297765939930 — autosavergroup.com
+2026-05-28 20:38:21,139 INFO   Address via page_regex on /
+2026-05-28 20:38:22,019 INFO   Updated 171952314053: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:22,019 INFO   80317717210 — bobvalenti.com
+2026-05-28 20:38:24,463 INFO   Address via footer_regex on /
+2026-05-28 20:38:25,468 INFO   Updated 297765939930: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:38:25,469 INFO   80332108517 — vannyorkauto.com
+2026-05-28 20:38:27,025 INFO   Address via page_regex on /
+2026-05-28 20:38:27,925 INFO   Updated 80317717210: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:27,925 INFO   80328517313 — ivauto.com
+2026-05-28 20:38:28,486 INFO   Address via footer_regex on /
+2026-05-28 20:38:29,377 INFO   Updated 80332108517: ['hs_logo_url', 'linkedin_company_page', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:29,378 INFO   80365716198 — rizza.com
+2026-05-28 20:38:32,891 INFO   Firecrawl map picked: https://www.tommasano.com/contact-us/ (score=100)
+2026-05-28 20:38:33,574 INFO   Address via footer_regex on /
+2026-05-28 20:38:34,578 INFO   Updated 80365716198: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:34,579 INFO   80283513550 — alpacker.com
+2026-05-28 20:38:37,392 INFO   Address via footer_regex on /
+2026-05-28 20:38:37,478 INFO   No data extracted for 242738424514
+2026-05-28 20:38:37,480 INFO   80328517314 — delautogroup.com
+2026-05-28 20:38:38,408 INFO   Updated 80283513550: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:38,409 INFO   80315912914 — sloaneautos.com
+2026-05-28 20:38:41,766 INFO   Address via footer_regex on /
+2026-05-28 20:38:41,888 INFO   Address via page_regex on /
+2026-05-28 20:38:42,090 INFO   Firecrawl map picked: https://www.westernmotor.com/contact.htm (score=100)
+2026-05-28 20:38:43,121 INFO   Updated 80315912914: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:38:43,121 INFO   80362163952 — maverickmotorgroup.com
+2026-05-28 20:38:43,124 INFO   Updated 80328517314: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:43,125 INFO   80332108519 — https://williamsauto.com/
+2026-05-28 20:38:43,902 INFO   Address via page_regex on /
+2026-05-28 20:38:44,924 INFO   Updated 80332108519: ['hs_logo_url', 'linkedin_company_page', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:44,925 INFO   80283513553 — moranautomotive.com
+2026-05-28 20:38:48,296 INFO   Address via page_regex on /
+2026-05-28 20:38:48,299 INFO   Address via footer_regex on /
+2026-05-28 20:38:48,946 INFO   Address via firecrawl on https://www.tommasano.com/contact-us/
+2026-05-28 20:38:49,296 INFO   Updated 80283513553: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:38:49,297 INFO   80333913786 — albrechtauto.com
+2026-05-28 20:38:49,302 INFO   Updated 80362163952: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:49,302 INFO   80328517317 — miamilakesautomall.com
+2026-05-28 20:38:49,749 INFO   Address via firecrawl on https://www.westernmotor.com/contact.htm
+2026-05-28 20:38:49,765 WARNING Firecrawl map failed for https://ivauto.com: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:38:49,942 INFO   Updated 228159812312: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:49,943 INFO   80279914196 — d2cmedia.ca
+2026-05-28 20:38:50,650 WARNING Firecrawl map failed for https://albrechtauto.com: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:38:50,652 WARNING Firecrawl extract failed for https://ivauto.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:38:50,655 INFO   No data extracted for 80328517313
+2026-05-28 20:38:50,657 INFO   80341421771 — poageautogroup.com
+2026-05-28 20:38:50,682 INFO   Updated 80315912909: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:50,682 INFO   234220871405 — pierreauto.com
+2026-05-28 20:38:51,510 WARNING Firecrawl map failed for https://miamilakesautomall.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 6, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 21s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:38:51,587 WARNING Firecrawl extract failed for https://albrechtauto.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:38:51,589 INFO   No data extracted for 80333913786
+2026-05-28 20:38:51,590 INFO   80328517318 — autosbynelson.com
+2026-05-28 20:38:52,376 WARNING Firecrawl map failed for https://pierreauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 7, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 20s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:38:52,438 WARNING Firecrawl extract failed for https://miamilakesautomall.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:38:52,440 INFO   No data extracted for 80328517317
+2026-05-28 20:38:52,441 INFO   80315912916 — newhollandauto.com
+2026-05-28 20:38:53,220 WARNING Firecrawl map failed for https://autosbynelson.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 8, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 19s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:38:53,286 WARNING Firecrawl extract failed for https://pierreauto.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:38:53,289 INFO   No data extracted for 234220871405
+2026-05-28 20:38:53,289 INFO   80332108522 — lumsautocenter.com
+2026-05-28 20:38:54,133 WARNING Firecrawl extract failed for https://autosbynelson.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:38:54,134 INFO   No data extracted for 80328517318
+2026-05-28 20:38:54,135 INFO   80330318546 — https://www.cochrancars.com/
+2026-05-28 20:38:55,219 WARNING Firecrawl map failed for https://www.cochrancars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 9, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 17s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:38:55,546 INFO   Address via page_regex on /
+2026-05-28 20:38:55,991 WARNING Firecrawl extract failed for https://www.cochrancars.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:38:55,996 INFO   No data extracted for 80330318546
+2026-05-28 20:38:55,997 INFO   80323118827 — bayouautomotive.com
+2026-05-28 20:38:56,498 INFO   Updated 80341421771: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:56,498 INFO   80332108523 — gomontrose.com
+2026-05-28 20:38:58,054 INFO   Address via page_regex on /
+2026-05-28 20:38:58,055 WARNING Firecrawl map failed for https://lumsautocenter.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 10, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 14s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:38:58,995 WARNING Firecrawl extract failed for https://lumsautocenter.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:38:59,099 INFO   Updated 80315912916: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:38:59,099 INFO   213173775056 — performanceautogroupnj.com
+2026-05-28 20:38:59,412 INFO   Address via page_regex on /
+2026-05-28 20:38:59,679 WARNING Firecrawl map failed for https://gomontrose.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 13s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:38:59,903 INFO   Updated 80332108522: ['hs_logo_url']
+2026-05-28 20:38:59,903 INFO   298624440055 — hartecars.com
+2026-05-28 20:39:00,227 WARNING Firecrawl map failed for https://performanceautogroupnj.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 12s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:00,322 INFO   Updated 80323118827: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:00,322 INFO   80333913792 — autohaus.com
+2026-05-28 20:39:00,426 WARNING Firecrawl extract failed for https://gomontrose.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 30s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:00,955 WARNING Firecrawl extract failed for https://performanceautogroupnj.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 30s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:00,959 INFO   No data extracted for 213173775056
+2026-05-28 20:39:00,959 INFO   80323118832 — driversvillage.com
+2026-05-28 20:39:01,206 WARNING Firecrawl map failed for https://d2cmedia.ca: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 11s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:01,353 INFO   Updated 80332108523: ['hs_logo_url']
+2026-05-28 20:39:01,353 INFO   80333913791 — blakefauto.com
+2026-05-28 20:39:02,001 WARNING Firecrawl extract failed for https://d2cmedia.ca: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 29s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:02,566 INFO   Address via page_regex on /
+2026-05-28 20:39:02,634 WARNING Firecrawl map failed for https://hartecars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 10s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:02,919 INFO   Updated 80279914196: ['hs_logo_url']
+2026-05-28 20:39:02,920 INFO   80328517323 — bettenhausenautomotive.com
+2026-05-28 20:39:03,380 WARNING Firecrawl extract failed for https://hartecars.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 27s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:03,383 INFO   No data extracted for 298624440055
+2026-05-28 20:39:03,384 INFO   80281720551 — donalsonauto.com
+2026-05-28 20:39:03,576 INFO   Updated 80323118832: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:03,577 INFO   80279914204 — royalauto.com
+2026-05-28 20:39:03,605 INFO   Address via page_regex on /
+2026-05-28 20:39:04,340 WARNING Firecrawl map failed for https://autohaus.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 8s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:04,417 WARNING Firecrawl map failed for https://donalsonauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 8s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:04,622 INFO   Updated 80333913791: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:04,622 INFO   80332108525 — daltoncorp.com
+2026-05-28 20:39:05,155 WARNING Firecrawl extract failed for https://autohaus.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 25s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:05,199 WARNING Firecrawl extract failed for https://donalsonauto.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 25s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:05,201 INFO   No data extracted for 80281720551
+2026-05-28 20:39:05,202 INFO   249083862721 — dchauto.com
+2026-05-28 20:39:05,928 WARNING Firecrawl map failed for https://bettenhausenautomotive.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 17, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 7s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:06,097 INFO   Updated 80333913792: ['hs_logo_url']
+2026-05-28 20:39:06,098 INFO   80281720556 — shopperformance.com
+2026-05-28 20:39:06,717 WARNING Firecrawl extract failed for https://bettenhausenautomotive.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 17, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 24s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:06,719 INFO   No data extracted for 80328517323
+2026-05-28 20:39:06,720 INFO   80355336906 — kerryautomotive.com
+2026-05-28 20:39:08,234 INFO   Address via page_regex on /
+2026-05-28 20:39:08,818 WARNING Firecrawl map failed for https://shopperformance.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 18, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:08,911 INFO   Address via page_regex on /
+2026-05-28 20:39:09,345 INFO   Updated 80279914204: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:09,346 INFO   80332108530 — evanscars.com
+2026-05-28 20:39:09,597 WARNING Firecrawl extract failed for https://shopperformance.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 18, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 21s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:09,599 INFO   No data extracted for 80281720556
+2026-05-28 20:39:09,599 INFO   80317717224 — russellbarnett.com
+2026-05-28 20:39:09,868 INFO   Updated 249083862721: ['hs_logo_url', 'linkedin_company_page', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:09,868 INFO   80321315572 — a1carriages.co.uk
+2026-05-28 20:39:11,437 WARNING Firecrawl map failed for https://russellbarnett.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 19, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:11,623 INFO   Address via page_regex on /
+2026-05-28 20:39:12,114 WARNING Firecrawl map failed for https://daltoncorp.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 20, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, resets at Thu May 28 2026 15:09:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:12,205 WARNING Firecrawl extract failed for https://russellbarnett.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 19, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 18s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:12,206 INFO   No data extracted for 80317717224
+2026-05-28 20:39:12,206 INFO   165202492100 — landroverbuckhead.net
+2026-05-28 20:39:12,839 WARNING Firecrawl extract failed for https://daltoncorp.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 20, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 18s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:12,841 INFO   No data extracted for 80332108525
+2026-05-28 20:39:12,842 INFO   80362164926 — dchusa.com
+2026-05-28 20:39:13,073 INFO   Address via schema_org on /
+2026-05-28 20:39:13,108 WARNING Firecrawl map failed for https://evanscars.com: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:13,177 INFO   Updated 80355336906: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:13,177 INFO   80281720566 — houseredwing.com
+2026-05-28 20:39:13,826 WARNING Firecrawl extract failed for https://evanscars.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 21, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 17s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:13,952 INFO   Updated 80321315572: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:13,953 INFO   80355336922 — sydneycitysuzuki.com.au
+2026-05-28 20:39:14,069 WARNING Firecrawl map failed for https://dchusa.com: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:14,836 WARNING Firecrawl extract failed for https://dchusa.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 22, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 16s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:14,838 INFO   No data extracted for 80362164926
+2026-05-28 20:39:14,839 INFO   80355336923 — fredbeans.com
+2026-05-28 20:39:14,872 INFO   Updated 80332108530: ['hs_logo_url']
+2026-05-28 20:39:14,873 INFO   80355336924 — centurymtairy.com
+2026-05-28 20:39:16,047 INFO   Address via page_regex on /
+2026-05-28 20:39:16,155 WARNING Firecrawl map failed for https://fredbeans.com: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:16,596 INFO   Address via schema_org on /
+2026-05-28 20:39:16,928 WARNING Firecrawl extract failed for https://fredbeans.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 23, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 14s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:16,930 INFO   No data extracted for 80355336923
+2026-05-28 20:39:16,932 INFO   80315912939 — carpro225.com
+2026-05-28 20:39:17,736 INFO   Updated 80281720566: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:17,736 INFO   80341421797 — autobahnfw.com
+2026-05-28 20:39:18,129 WARNING Firecrawl map failed for https://landroverbuckhead.net: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:18,253 WARNING Firecrawl map failed for https://carpro225.com: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:18,869 WARNING Firecrawl extract failed for https://landroverbuckhead.net: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 24, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 12s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:19,031 WARNING Firecrawl extract failed for https://carpro225.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 25, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 12s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:19,033 INFO   No data extracted for 80315912939
+2026-05-28 20:39:19,033 INFO   158267036381 — https://www.kocourekauto.com/used-inventory/index.htm
+2026-05-28 20:39:19,623 INFO   Address via footer_regex on /
+2026-05-28 20:39:19,834 INFO   Updated 165202492100: ['hs_logo_url']
+2026-05-28 20:39:19,839 INFO   Updated 80355336922: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:39:19,840 INFO   80355336938 — coastalsaves.com
+2026-05-28 20:39:19,839 INFO   80279914233 — feldmanauto.com
+2026-05-28 20:39:20,618 INFO   Updated 80341421797: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:20,619 INFO   80330318582 — atlanticautogroup.com
+2026-05-28 20:39:21,433 INFO   Address via footer_regex on /
+2026-05-28 20:39:22,160 INFO   Address via page_regex on /
+2026-05-28 20:39:22,320 INFO   Updated 80355336924: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:22,321 INFO   80332109512 — cvauto.com
+2026-05-28 20:39:22,521 INFO   Address via page_regex on /
+2026-05-28 20:39:23,174 INFO   Updated 80330318582: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:23,175 INFO   80355336941 — www.auto360.cl
+2026-05-28 20:39:23,383 INFO   Updated 158267036381: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:23,384 INFO   80321316557 — nalleycars.com
+2026-05-28 20:39:23,753 WARNING Firecrawl map failed for https://cvauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 6, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 49s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:23,758 WARNING Firecrawl map failed for https://feldmanauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 7, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 49s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:24,556 WARNING Firecrawl extract failed for https://feldmanauto.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 27, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 6s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:24,561 WARNING Firecrawl extract failed for https://cvauto.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 26, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 6s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:24,566 INFO   No data extracted for 80332109512
+2026-05-28 20:39:24,566 INFO   80321316561 — centralautomotivegroup.com
+2026-05-28 20:39:24,772 INFO   Address via page_regex on /
+2026-05-28 20:39:25,597 INFO   Updated 80279914233: ['hs_logo_url']
+2026-05-28 20:39:25,598 INFO   80362164945 — rochestermotorcars.com
+2026-05-28 20:39:25,637 INFO   Updated 80355336938: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:25,638 INFO   80328517360 — stuckeyautomotive.com
+2026-05-28 20:39:25,883 WARNING Firecrawl map failed for https://centralautomotivegroup.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 8, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 47s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:26,652 WARNING Firecrawl extract failed for https://centralautomotivegroup.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 28, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:26,657 INFO   No data extracted for 80321316561
+2026-05-28 20:39:26,659 INFO   80315913922 — echopark.com
+2026-05-28 20:39:27,756 INFO   Address via page_regex on /
+2026-05-28 20:39:28,005 INFO   Address via schema_org on /
+2026-05-28 20:39:28,585 INFO   Updated 80321316557: ['hs_logo_url', 'linkedin_company_page', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:28,585 INFO   80283513593 — mattbowersauto.com
+2026-05-28 20:39:28,961 INFO   Updated 80328517360: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:39:28,961 INFO   229601961715 — cartermyersautomotive.com
+2026-05-28 20:39:29,501 WARNING Firecrawl map failed for https://rochestermotorcars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 9, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 43s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:30,046 WARNING Firecrawl map failed for https://mattbowersauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 10, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 43s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:30,321 WARNING Firecrawl extract failed for https://rochestermotorcars.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 29, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, resets at Thu May 28 2026 15:09:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:30,900 WARNING Firecrawl extract failed for https://mattbowersauto.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:30,902 INFO   No data extracted for 80283513593
+2026-05-28 20:39:30,903 INFO   260594264788 — rkautogroup.com
+2026-05-28 20:39:31,081 WARNING Firecrawl map failed for https://www.auto360.cl: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 42s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:31,252 INFO   Updated 80362164945: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:39:31,253 INFO   80279915209 — mosescars.com
+2026-05-28 20:39:31,621 WARNING Firecrawl map failed for https://cartermyersautomotive.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 41s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:32,037 WARNING Firecrawl extract failed for https://www.auto360.cl: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:32,503 WARNING Firecrawl extract failed for https://cartermyersautomotive.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:32,506 INFO   No data extracted for 229601961715
+2026-05-28 20:39:32,507 INFO   80321316565 — watermark.auto
+2026-05-28 20:39:33,129 INFO   Updated 80355336941: ['hs_logo_url']
+2026-05-28 20:39:33,129 INFO   80283514560 — cavenderwesttexas.com
+2026-05-28 20:39:33,747 INFO   Address via footer_regex on /
+2026-05-28 20:39:34,224 WARNING Firecrawl map failed for https://cavenderwesttexas.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 39s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:34,704 INFO   Updated 80279915209: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:34,704 INFO   80328518330 — berman.com
+2026-05-28 20:39:35,130 WARNING Firecrawl extract failed for https://cavenderwesttexas.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:35,133 INFO   No data extracted for 80283514560
+2026-05-28 20:39:35,134 INFO   80332109538 — google.com
+2026-05-28 20:39:36,432 WARNING Firecrawl map failed for https://google.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 37s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:36,890 INFO   Address via page_regex on /
+2026-05-28 20:39:37,298 WARNING Firecrawl extract failed for https://google.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:37,299 INFO   No data extracted for 80332109538
+2026-05-28 20:39:37,300 INFO   80362164960 — lallyauto.com
+2026-05-28 20:39:37,652 WARNING Firecrawl map failed for https://berman.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 35s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:37,841 INFO   Updated 80321316565: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:39:37,842 INFO   80276317920 — garveyauto.com
+2026-05-28 20:39:38,178 WARNING Firecrawl map failed for https://echopark.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 35s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:38,542 WARNING Firecrawl extract failed for https://berman.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:38,544 INFO   No data extracted for 80328518330
+2026-05-28 20:39:38,546 INFO   80365717183 — rt61classics.com
+2026-05-28 20:39:39,076 WARNING Firecrawl extract failed for https://echopark.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:39,079 INFO   No data extracted for 80315913922
+2026-05-28 20:39:39,080 INFO   80330319569 — bannerauto.com
+2026-05-28 20:39:39,120 INFO   Address via page_regex on /
+2026-05-28 20:39:39,302 WARNING Firecrawl map failed for https://lallyauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 17, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 34s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:39,794 WARNING Firecrawl map failed for https://garveyauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 18, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 33s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:40,165 INFO   Updated 260594264788: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:40,167 INFO   228884077294 — pajouhauto.com
+2026-05-28 20:39:40,272 WARNING Firecrawl extract failed for https://lallyauto.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:40,274 INFO   No data extracted for 80362164960
+2026-05-28 20:39:40,275 INFO   80276317927 — curriemotors.com
+2026-05-28 20:39:40,796 WARNING Firecrawl extract failed for https://garveyauto.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:40,799 INFO   No data extracted for 80276317920
+2026-05-28 20:39:40,800 INFO   80362164979 — alserra.com
+2026-05-28 20:39:41,322 WARNING Firecrawl map failed for https://curriemotors.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 19, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 32s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:42,195 WARNING Firecrawl extract failed for https://curriemotors.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:39:42,196 INFO   No data extracted for 80276317927
+2026-05-28 20:39:42,196 INFO   80317718225 — cityautomall.com
+2026-05-28 20:39:42,893 WARNING Firecrawl map failed for https://alserra.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 20, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 30s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:43,669 WARNING Firecrawl extract failed for https://alserra.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 47s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:43,670 INFO   No data extracted for 80362164979
+2026-05-28 20:39:43,670 INFO   80315913931 — berwickmotorgroup.com.au
+2026-05-28 20:39:43,766 WARNING Firecrawl map failed for https://pajouhauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 21, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 29s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:44,230 INFO   Address via footer_regex on /
+2026-05-28 20:39:44,515 WARNING Firecrawl extract failed for https://pajouhauto.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 46s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:44,517 INFO   No data extracted for 228884077294
+2026-05-28 20:39:44,518 INFO   80362164983 — lamborghinihouston.com
+2026-05-28 20:39:45,021 INFO   Address via schema_org on /
+2026-05-28 20:39:45,173 INFO   Updated 80365717183: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:45,173 INFO   80315913933 — caseyauto.com
+2026-05-28 20:39:45,546 WARNING Firecrawl map failed for https://berwickmotorgroup.com.au: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 22, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 27s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:45,752 WARNING Firecrawl map failed for https://lamborghinihouston.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 23, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 27s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:45,899 INFO   Updated 80330319569: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:45,899 INFO   80362165946 — birchwood.ca
+2026-05-28 20:39:46,297 WARNING Firecrawl extract failed for https://berwickmotorgroup.com.au: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 45s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:46,299 INFO   No data extracted for 80315913931
+2026-05-28 20:39:46,299 INFO   144552002266 — carscrossville.com
+2026-05-28 20:39:46,561 WARNING Firecrawl extract failed for https://lamborghinihouston.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 44s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:46,563 INFO   No data extracted for 80362164983
+2026-05-28 20:39:46,564 INFO   80362165948 — chapmanaz.com
+2026-05-28 20:39:47,006 INFO   Address via page_regex on /
+2026-05-28 20:39:48,015 INFO   Updated 80317718225: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:48,015 INFO   80328518345 — tgscarsales.co.uk
+2026-05-28 20:39:48,133 WARNING Firecrawl map failed for https://caseyauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 24, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 25s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:48,669 WARNING Firecrawl map failed for https://birchwood.ca: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 25, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 24s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:48,906 WARNING Firecrawl extract failed for https://caseyauto.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 42s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:48,908 INFO   No data extracted for 80315913933
+2026-05-28 20:39:48,909 INFO   80341422791 — recurrentauto.com
+2026-05-28 20:39:49,418 WARNING Firecrawl extract failed for https://birchwood.ca: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 41s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:49,705 WARNING Firecrawl map failed for https://carscrossville.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 26, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 23s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:50,451 INFO   Updated 80362165946: ['hs_logo_url']
+2026-05-28 20:39:50,452 INFO   80317718237 — gvelondon.com
+2026-05-28 20:39:51,109 WARNING Firecrawl map failed for https://recurrentauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 27, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 22s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:51,330 INFO   Address via schema_org on /
+2026-05-28 20:39:51,919 WARNING Firecrawl extract failed for https://recurrentauto.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 17, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 39s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:52,153 INFO   Address via page_regex on /
+2026-05-28 20:39:52,231 INFO   Updated 80328518345: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:52,231 INFO   176582748877 — https://www.vehicledirect.co.nz/vehicles.php
+2026-05-28 20:39:52,868 INFO   Updated 80341422791: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:39:52,868 INFO   80328518357 — newroads.ca
+2026-05-28 20:39:53,039 INFO   Updated 80362165948: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:39:53,040 INFO   80315913948 — edencommercialsltd.co.uk
+2026-05-28 20:39:54,105 WARNING Firecrawl extract failed for https://carscrossville.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 18, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 37s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:54,948 WARNING Firecrawl map failed for https://www.vehicledirect.co.nz/vehicles.php: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 28, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 18s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:55,045 INFO   Updated 144552002266: ['hs_logo_url']
+2026-05-28 20:39:55,045 INFO   80321316591 — ponko.co.uk
+2026-05-28 20:39:55,707 WARNING Firecrawl map failed for https://gvelondon.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 29, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 17s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:55,723 WARNING Firecrawl extract failed for https://www.vehicledirect.co.nz/vehicles.php: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 19, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 35s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:55,726 INFO   No data extracted for 176582748877
+2026-05-28 20:39:55,728 INFO   80323119844 — landroverneworleans.com
+2026-05-28 20:39:56,520 WARNING Firecrawl map failed for https://newroads.ca: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 30, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 16s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:56,521 WARNING Firecrawl extract failed for https://gvelondon.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 20, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 34s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:56,529 INFO   No data extracted for 80317718237
+2026-05-28 20:39:56,531 INFO   80333914821 — raypricecars.com
+2026-05-28 20:39:57,295 WARNING Firecrawl map failed for https://edencommercialsltd.co.uk: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 31, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 16s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:57,303 WARNING Firecrawl extract failed for https://newroads.ca: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 21, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 34s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:57,304 INFO   No data extracted for 80328518357
+2026-05-28 20:39:57,306 INFO   80323119845 — 1800thompson.com
+2026-05-28 20:39:58,106 WARNING Firecrawl extract failed for https://edencommercialsltd.co.uk: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 22, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 33s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:58,110 INFO   No data extracted for 80315913948
+2026-05-28 20:39:58,111 INFO   80279915254 — rugesauto.com
+2026-05-28 20:39:58,856 WARNING Firecrawl map failed for https://1800thompson.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 32, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 14s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:59,666 WARNING Firecrawl extract failed for https://1800thompson.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 23, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 31s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:39:59,668 INFO   No data extracted for 80323119845
+2026-05-28 20:39:59,669 INFO   80323119849 — autofair.com
+2026-05-28 20:40:00,441 WARNING Firecrawl map failed for https://rugesauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 33, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 13s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:01,239 WARNING Firecrawl extract failed for https://rugesauto.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 24, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 30s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:01,242 INFO   No data extracted for 80279915254
+2026-05-28 20:40:01,244 INFO   80330320572 — foureyes.io
+2026-05-28 20:40:02,004 WARNING Firecrawl map failed for https://ponko.co.uk: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 34, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 11s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:02,813 WARNING Firecrawl extract failed for https://ponko.co.uk: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 25, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 28s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:03,576 WARNING Firecrawl map failed for https://autofair.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 35, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 9s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:03,765 INFO   Updated 80321316591: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:40:03,765 INFO   178566686439 — davesmith.com
+2026-05-28 20:40:04,384 WARNING Firecrawl extract failed for https://autofair.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 26, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 26s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:04,393 INFO   No data extracted for 80323119849
+2026-05-28 20:40:04,395 INFO   175263698656 — hornecars.com
+2026-05-28 20:40:05,163 WARNING Firecrawl map failed for https://raypricecars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 36, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 8s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:05,957 WARNING Firecrawl extract failed for https://raypricecars.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 27, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 25s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:06,737 WARNING Firecrawl map failed for https://foureyes.io: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 37, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 6s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:06,863 INFO   Updated 80333914821: ['hs_logo_url']
+2026-05-28 20:40:06,864 INFO   80362165969 — easterns.com
+2026-05-28 20:40:07,530 WARNING Firecrawl extract failed for https://foureyes.io: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 28, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 23s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:08,468 INFO   Updated 80330320572: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:40:08,468 INFO   156886478542 — toomeymotorgroup.co.uk
+2026-05-28 20:40:09,152 INFO   Address via page_regex on /
+2026-05-28 20:40:10,010 WARNING Firecrawl map failed for https://landroverneworleans.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 38, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 3s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:10,032 INFO   Updated 80362165969: ['address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:40:10,033 INFO   80283515580 — raychapmanmotors.co.uk
+2026-05-28 20:40:10,757 WARNING Firecrawl extract failed for https://landroverneworleans.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 29, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 20s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:10,761 INFO   No data extracted for 80323119844
+2026-05-28 20:40:10,763 INFO   80315914947 — foothillsmarine.com
+2026-05-28 20:40:10,788 WARNING Firecrawl map failed for https://davesmith.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 39, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 2s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:11,492 WARNING Firecrawl map failed for https://hornecars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 40, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, resets at Thu May 28 2026 15:10:12 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:11,516 WARNING Firecrawl extract failed for https://davesmith.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 30, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 19s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:11,519 INFO   No data extracted for 178566686439
+2026-05-28 20:40:11,520 INFO   80315914949 — projectonemotors.ae
+2026-05-28 20:40:12,254 WARNING Firecrawl extract failed for https://hornecars.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 31, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 19s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:12,257 INFO   No data extracted for 175263698656
+2026-05-28 20:40:12,258 INFO   80321317578 — jimclick.com
+2026-05-28 20:40:13,327 INFO   Address via footer_regex on /
+2026-05-28 20:40:14,185 INFO   Updated 80315914947: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:40:14,185 INFO   253282584307 — avondale.com
+2026-05-28 20:40:15,014 WARNING Firecrawl map failed for https://raychapmanmotors.co.uk: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:15,719 INFO   Address via page_regex on /
+2026-05-28 20:40:15,813 WARNING Firecrawl extract failed for https://raychapmanmotors.co.uk: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 32, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 15s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:16,759 INFO   Updated 80283515580: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:40:16,760 INFO   80279916241 — darlings.com
+2026-05-28 20:40:16,771 INFO   Updated 80321317578: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:40:16,771 INFO   80355337976 — donjohnsonmotors.com
+2026-05-28 20:40:16,818 WARNING Firecrawl map failed for https://projectonemotors.ae: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:17,618 WARNING Firecrawl extract failed for https://projectonemotors.ae: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 33, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 13s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:18,556 WARNING Firecrawl map failed for https://darlings.com: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:18,564 INFO   Updated 80315914949: ['hs_logo_url']
+2026-05-28 20:40:18,565 INFO   80276318911 — carfinancefactory.com.au
+2026-05-28 20:40:19,315 WARNING Firecrawl extract failed for https://darlings.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 34, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 11s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:19,319 INFO   No data extracted for 80279916241
+2026-05-28 20:40:19,321 INFO   80317719258 — solteq.com
+2026-05-28 20:40:20,129 WARNING Firecrawl map failed for https://toomeymotorgroup.co.uk: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:20,195 INFO   Address via footer_regex on /
+2026-05-28 20:40:20,965 WARNING Firecrawl extract failed for https://toomeymotorgroup.co.uk: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 35, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 10s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:20,966 INFO   No data extracted for 156886478542
+2026-05-28 20:40:20,967 INFO   80333914830 — rarecars.com
+2026-05-28 20:40:22,208 WARNING Firecrawl map failed for https://carfinancefactory.com.au: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 6, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 53s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:22,212 INFO   Updated 80355337976: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:40:22,213 INFO   80321317594 — mitchellauto.com
+2026-05-28 20:40:22,992 WARNING Firecrawl extract failed for https://carfinancefactory.com.au: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 36, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 8s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:23,077 WARNING Firecrawl map failed for https://avondale.com: Payment Required: Failed to map. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:23,782 WARNING Firecrawl map failed for https://solteq.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 7, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 51s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:23,788 WARNING Firecrawl extract failed for https://avondale.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 37, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 7s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:23,791 INFO   No data extracted for 253282584307
+2026-05-28 20:40:23,792 INFO   80279916250 — www.platinummotorgroup.co.uk
+2026-05-28 20:40:24,019 INFO   Updated 80276318911: ['hs_logo_url']
+2026-05-28 20:40:24,030 INFO   80323120855 — fortlauderdale-south.ebizautos.com
+2026-05-28 20:40:24,552 WARNING Firecrawl extract failed for https://solteq.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 38, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 6s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:24,836 WARNING Firecrawl map failed for https://rarecars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 8, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 50s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:25,547 INFO   Updated 80317719258: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:40:25,547 INFO   80279916255 — autopasion.com.mx
+2026-05-28 20:40:25,623 WARNING Firecrawl extract failed for https://rarecars.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 39, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 5s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:26,094 INFO   Address via footer_regex on /
+2026-05-28 20:40:26,170 WARNING Firecrawl map failed for https://fortlauderdale-south.ebizautos.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 9, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 49s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:26,402 WARNING Firecrawl map failed for https://www.platinummotorgroup.co.uk: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 10, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 48s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:26,648 INFO   Updated 80333914830: ['hs_logo_url']
+2026-05-28 20:40:26,648 INFO   80281722580 — watermarkautogroup.com
+2026-05-28 20:40:26,926 WARNING Firecrawl extract failed for https://fortlauderdale-south.ebizautos.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 40, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:26,931 INFO   No data extracted for 80323120855
+2026-05-28 20:40:26,932 INFO   80281722587 — monmotors.com
+2026-05-28 20:40:27,000 INFO   Updated 80321317594: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 20:40:27,000 INFO   80283515609 — beckevans.co.uk
+2026-05-28 20:40:27,172 WARNING Firecrawl extract failed for https://www.platinummotorgroup.co.uk: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 41, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:28,162 INFO   Updated 80279916250: ['hs_logo_url']
+2026-05-28 20:40:28,163 INFO   80321317608 — saxonautogroup.com
+2026-05-28 20:40:28,770 WARNING Firecrawl map failed for https://beckevans.co.uk: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 46s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:28,774 INFO   Address via page_regex on /
+2026-05-28 20:40:29,081 WARNING Firecrawl map failed for https://autopasion.com.mx: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 46s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:29,547 WARNING Firecrawl extract failed for https://beckevans.co.uk: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 42, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:29,549 INFO   No data extracted for 80283515609
+2026-05-28 20:40:29,550 INFO   80332110570 — bobhewesboats.com
+2026-05-28 20:40:29,733 INFO   Updated 80281722580: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:40:29,733 INFO   155130284772 — crowncars.com
+2026-05-28 20:40:29,795 WARNING Firecrawl extract failed for https://autopasion.com.mx: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 43, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, resets at Thu May 28 2026 15:10:30 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:30,199 INFO   Address via schema_org on /
+2026-05-28 20:40:30,315 WARNING Firecrawl map failed for https://saxonautogroup.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 45s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:30,858 INFO   Updated 80279916255: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:40:30,858 INFO   80341423817 — theplugcars.co.uk
+2026-05-28 20:40:31,122 INFO   Updated 80281722587: ['hs_logo_url', 'linkedin_company_page', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 20:40:31,122 INFO   80332110585 — powermotorsnyc.com
+2026-05-28 20:40:31,209 WARNING Firecrawl extract failed for https://saxonautogroup.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:31,211 INFO   No data extracted for 80321317608
+2026-05-28 20:40:31,213 INFO   80341423818 — 1westfinance.com
+2026-05-28 20:40:31,366 WARNING Firecrawl map failed for https://crowncars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 44s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:31,943 WARNING Firecrawl map failed for https://theplugcars.co.uk: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 43s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:32,252 WARNING Firecrawl extract failed for https://crowncars.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:32,255 INFO   No data extracted for 155130284772
+2026-05-28 20:40:32,256 INFO   80332111546 — autocentralen.com
+2026-05-28 20:40:32,897 WARNING Firecrawl extract failed for https://theplugcars.co.uk: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:32,900 INFO   No data extracted for 80341423817
+2026-05-28 20:40:32,901 INFO   80328519384 — mobilityfreedom.com
+2026-05-28 20:40:33,003 WARNING Firecrawl map failed for https://powermotorsnyc.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 42s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:33,909 WARNING Firecrawl extract failed for https://powermotorsnyc.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:33,911 INFO   No data extracted for 80332110585
+2026-05-28 20:40:33,912 INFO   80365718203 — millermotorcars.com
+2026-05-28 20:40:35,613 WARNING Firecrawl map failed for https://1westfinance.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 17, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 39s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:35,850 WARNING Firecrawl map failed for https://mobilityfreedom.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 18, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 39s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:36,487 WARNING Firecrawl extract failed for https://1westfinance.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:36,741 WARNING Firecrawl extract failed for https://mobilityfreedom.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:36,742 INFO   No data extracted for 80328519384
+2026-05-28 20:40:36,742 INFO   80362166972 — buyritecars.com.au
+2026-05-28 20:40:37,227 WARNING Firecrawl map failed for https://autocentralen.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 19, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 38s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:37,561 INFO   Updated 80341423818: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:40:37,562 INFO   80365718208 — carbarn.com.au
+2026-05-28 20:40:37,934 WARNING Firecrawl map failed for https://buyritecars.com.au: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 20, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 37s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:38,013 WARNING Firecrawl extract failed for https://autocentralen.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:38,752 WARNING Firecrawl extract failed for https://buyritecars.com.au: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:38,756 INFO   No data extracted for 80362166972
+2026-05-28 20:40:38,758 INFO   80330321619 — arielcar.it
+2026-05-28 20:40:38,772 WARNING Firecrawl map failed for https://carbarn.com.au: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 21, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 36s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:38,988 INFO   Updated 80332111546: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:40:39,533 WARNING Firecrawl map failed for https://millermotorcars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 22, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 35s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:39,617 WARNING Firecrawl extract failed for https://carbarn.com.au: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:39,620 INFO   No data extracted for 80365718208
+2026-05-28 20:40:40,328 WARNING Firecrawl extract failed for https://millermotorcars.com: Payment Required: Failed to extract. Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value. - No additional error details provided.
+2026-05-28 20:40:41,284 INFO   Updated 80365718203: ['hs_logo_url']
+2026-05-28 20:40:41,637 WARNING Firecrawl map failed for https://bobhewesboats.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 23, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 33s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:41,664 WARNING Firecrawl map failed for https://arielcar.it: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 24, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 33s, resets at Thu May 28 2026 15:11:14 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:42,364 WARNING Firecrawl extract failed for https://bobhewesboats.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 49s, resets at Thu May 28 2026 15:11:31 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:42,365 INFO   No data extracted for 80332110570
+2026-05-28 20:40:42,400 WARNING Firecrawl extract failed for https://arielcar.it: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 49s, resets at Thu May 28 2026 15:11:31 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 20:40:44,114 INFO   Updated 80330321619: ['hs_logo_url', 'linkedin_company_page']
+2026-05-28 20:40:44,121 INFO ✅ Enrichment complete
+2026-05-28 20:40:44,122 INFO Summary printed above
+
+═══ Enrichment Summary ═══
+Filter:              Independent (website_status=Relevant, domain known)
+Total in scope:      51345
+Processed this run:  150
+Skipped (done):      50
+Errors:              0
+
+Per-field hit rate:
+  address:            44.7%  (67/150)
+  city:               44.7%  (67/150)
+  state:              44.7%  (67/150)
+  zip:                44.7%  (67/150)
+  hs_logo_url:        54.0%  (81/150)
+  boardline_number:   36.7%  (55/150)
+
+Address found on:
+  /                    54
+  https://www.blackautomotivegroup.com/contactus.aspx 1
+  https://www.dagusedcarstacoma.com/contact-us/ 1
+  https://www.washauto.net/contactus 1
+  https://piazzamgmt.com 1
+  https://www.gatesautomotive.com/contact.htm 1
+  https://tropicalauto.com.au 1
+  https://jnag.com     1
+  https://www.iracars.com/about-us 1
+  https://mangino.com  1
+  https://www.wetzelauto.com/contact-us 1
+  https://www.carolinaautomotive.com/contact-us 1
+  https://www.tommasano.com/contact-us/ 1
+  https://www.westernmotor.com/contact.htm 1
+
+Address extractor breakdown:
+  page_regex           30
+  firecrawl            13
+  footer_regex         13
+  schema_org           11
+
+Firecrawl credits used: 28  (map: 13, extract: 15)
+═══════════════════════════

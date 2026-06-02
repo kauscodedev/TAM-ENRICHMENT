@@ -65,7 +65,12 @@ Results written to:
     └─ HubSpot:  company record       (writeable fields only)
 ```
 
-**Always overwrite** — existing HubSpot values are assumed stale. No diff check.
+**Fill-only, never overwrite** (verified in code 2026-06-03). The pipeline is now a gap-filler, not a refresher:
+- A company is **skipped entirely** if all of `address, city, state, country, zip` are already populated (`missing_address_fields()` returns empty → `enrich_company` returns `None`).
+- Before writing, any address field that was *not* in the missing set is **deleted from the updates dict** (lines ~616–619), so existing HubSpot address values are never clobbered.
+- Non-address fields (`hs_logo_url`, `linkedin_company_page`, `boardline_number`, `scraped_rooftop_count`) are still written whenever found — they are not gated by the missing-fields check.
+
+> ⚠️ This reverses the earlier "always overwrite, data is stale" design. The module docstring (line ~15) still says "Always overwrite existing HubSpot values" — that comment is stale; the runtime behavior is fill-only.
 
 ---
 
@@ -326,7 +331,8 @@ Single file: `enrich_companies.py`. Key sections:
 - Returns `(data_dict, source_url)`
 
 ### Core Enrichment
-- `enrich_company(company)` → returns full updates dict including `_extractor`, `_source_page` (metadata, stripped before HubSpot write), `scraped_rooftop_count` (Supabase only)
+- `missing_address_fields(props)` → subset of `ADDRESS_FIELDS` (`address, city, state, country, zip`) that are blank for a company. Drives the fill-only gating.
+- `enrich_company(company)` → returns updates dict including `_extractor`, `_source_page` (metadata, stripped before HubSpot write), `scraped_rooftop_count` (Supabase only). Returns `None` early if no missing address fields. Before returning, deletes any address field not in the `missing` set so existing values are preserved.
 
 ### Write Back
 - `upsert_to_supabase(company_id, domain, dealership_type, updates)` → upserts to `company_enrichments`; never raises (failures are warnings)

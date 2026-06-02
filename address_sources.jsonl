@@ -1,0 +1,107 @@
+{"company_id": "297651268305", "domain": "https://morganautomotive.biz", "found_on_page": "/", "extractor": "schema_org", "address": "850 Lancaster Road"}
+{"company_id": "80323117769", "domain": "https://prestoncars.com", "found_on_page": "/", "extractor": "schema_org", "address": "14638 Rapids Rd"}
+{"company_id": "80332107499", "domain": "https://powellwatson.com", "found_on_page": "/", "extractor": "schema_org", "address": "6301 Arena Blvd"}
+{"company_id": "80315911884", "domain": "https://kemna.com", "found_on_page": "/", "extractor": "schema_org", "address": "617 US-18 A"}
+{"company_id": "80279913180", "domain": "https://keystonemotors.com", "found_on_page": "/", "extractor": "schema_org", "address": "497 E Lancaster Avenue"}
+{"company_id": "80332107495", "domain": "https://smithautogroup.com", "found_on_page": "https://www.smithautogroup.com/contact.htm", "extractor": "firecrawl", "address": "21 Plaza Drive"}
+{"company_id": "80276316916", "domain": "https://kennykent.com", "found_on_page": "https://www.kennykent.com/dealership/directions.htm", "extractor": "firecrawl", "address": "5600 Division St"}
+{"company_id": "80317716200", "domain": "https://davisauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "2600 N Main Street"}
+{"company_id": "80362162934", "domain": "https://grandauto.net", "found_on_page": "https://www.grandauto.net/contact", "extractor": "firecrawl", "address": "3426 W. CAPITAL AVE"}
+{"company_id": "80279913188", "domain": "https://bwalkauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "1 Bair Island Road"}
+{"company_id": "80276317884", "domain": "https://jeffengland.net", "found_on_page": "/", "extractor": "schema_org", "address": "1736 N Main"}
+{"company_id": "80281719515", "domain": "https://shepherdsfamilyauto.com", "found_on_page": "https://www.shepherdsfamilyauto.com/contact-us", "extractor": "firecrawl", "address": "550 W North St."}
+{"company_id": "80333912768", "domain": "https://bayridgecars.com", "found_on_page": "/", "extractor": "schema_org", "address": "8801 4th Ave"}
+{"company_id": "80323117787", "domain": "https://victorydyersburg.com", "found_on_page": "https://victorydyersburg.com", "extractor": "firecrawl", "address": "920 Hwy 51 Bypass W Suite 2"}
+{"company_id": "152599777990", "domain": "https://landrovertreasurecoast.com", "found_on_page": "https://www.landrovertreasurecoast.com/about-us/staff", "extractor": "firecrawl", "address": "4771 S. US 1 Hwy, B"}
+{"company_id": "80332108479", "domain": "https://crumpreese.com", "found_on_page": "/", "extractor": "page_regex", "address": "655 West Main Street"}
+{"company_id": "158267048696", "domain": "https://glakesautogroup.com", "found_on_page": "/", "extractor": "schema_org", "address": "43 Pruitt Blvd"}
+{"company_id": "80279913202", "domain": "https://robert-green.com", "found_on_page": "/", "extractor": "footer_regex", "address": "236 Bridgeville Road"}
+{"company_id": "80317716202", "domain": "https://darcymotors.com", "found_on_page": "https://darcymotors.com", "extractor": "firecrawl", "address": "2022 Essington Rd"}
+{"company_id": "80362163922", "domain": "https://traderbobsidaho.com", "found_on_page": "/", "extractor": "microdata", "address": "4833 W Chinden Blvd,"}
+{"company_id": "242685031133", "domain": "https://scottcautos.com", "found_on_page": "/", "extractor": "schema_org", "address": "611 York Ave"}
+{"company_id": "80321314553", "domain": "https://baywayautogroup.com", "found_on_page": "https://baywayautogroup.com", "extractor": "firecrawl", "address": "12333 Gulf Fwy"}
+{"company_id": "80321315534", "domain": "https://mirak.com", "found_on_page": "/", "extractor": "page_regex", "address": "777 Washington St"}
+{"company_id": "80333912802", "domain": "https://winegardnerauto.com", "found_on_page": "/", "extractor": "schema_org", "address": "935 SOLOMONS ISLAND RD"}
+{"company_id": "80328516331", "domain": "https://harnishautofamily.com", "found_on_page": "/", "extractor": "schema_org", "address": "800 River Rd"}
+{"company_id": "80276317899", "domain": "https://shakerautogroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "4909 Wellesley Mazda 965 Worcester St."}
+{"company_id": "157819272905", "domain": "https://route146autosales.com", "found_on_page": "/", "extractor": "microdata", "address": "1097 Eddie Dowling Hwy,"}
+{"company_id": "80283513537", "domain": "https://dickdyeronline.com", "found_on_page": "/", "extractor": "page_regex", "address": "5825 Two Notch Road"}
+{"company_id": "80365716194", "domain": "https://beavercountyauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "2761 Constitution Blvd"}
+{"company_id": "80315911927", "domain": "https://wagnermotors.com", "found_on_page": "/", "extractor": "page_regex", "address": "5999 Mercedes-Benz of Shrewsbury 760 Boston Turnpike Road"}
+{"company_id": "80321315542", "domain": "https://keyauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "816406 6806 Tilton Rd"}
+{"company_id": "80315911921", "domain": "https://www.dicksmith.com", "found_on_page": "https://www.dicksmith.com/contact-us", "extractor": "firecrawl", "address": "9940 Two Notch Rd"}
+{"company_id": "80341420786", "domain": "https://ourismanva.com", "found_on_page": "/", "extractor": "page_regex", "address": "4135 Auto Park Cir"}
+{"company_id": "80323118795", "domain": "https://battlefieldauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "10463 James Monroe Hwy"}
+{"company_id": "80279914178", "domain": "https://leithcars.com", "found_on_page": "/", "extractor": "page_regex", "address": "2300 Capital Summit Court"}
+{"company_id": "80281720520", "domain": "https://drivepremier.com", "found_on_page": "https://www.drivepremier.com/contact.htm", "extractor": "firecrawl", "address": "460 Yarmouth Rd"}
+{"company_id": "80283513541", "domain": "https://www.sportautomotive.com", "found_on_page": "/", "extractor": "page_regex", "address": "3101 Automobile Blvd"}
+{"company_id": "158267076328", "domain": "https://lralx.com", "found_on_page": "https://lralx.com", "extractor": "firecrawl", "address": "5900 McGuin Dr"}
+{"company_id": "157819434704", "domain": "https://sullivanautomotive.com", "found_on_page": "https://www.sullivanautomotive.com/contact.htm", "extractor": "firecrawl", "address": "2065 E Main St"}
+{"company_id": "80279914181", "domain": "https://basilcars.com", "found_on_page": "https://basilcars.com", "extractor": "firecrawl", "address": "5111 Transit Rd"}
+{"company_id": "80328516338", "domain": "https://wrightcars.com", "found_on_page": "/", "extractor": "page_regex", "address": "11015 Perry Hwy"}
+{"company_id": "80321315546", "domain": "https://lamborghiniphl.com", "found_on_page": "/", "extractor": "page_regex", "address": "311 W Lancaster Ave"}
+{"company_id": "80323118803", "domain": "https://villagemotorsinc.com", "found_on_page": "/", "extractor": "schema_org", "address": "784 Wooster Rd"}
+{"company_id": "80283513542", "domain": "https://blackautomotivegroup.com", "found_on_page": "https://www.blackautomotivegroup.com/contactus.aspx", "extractor": "firecrawl", "address": "831 Salisbury rd"}
+{"company_id": "80332108505", "domain": "https://southtacomamazdaoutlet.com", "found_on_page": "https://www.dagusedcarstacoma.com/contact-us/", "extractor": "firecrawl", "address": "7004 S Tacoma Way"}
+{"company_id": "154058439365", "domain": "https://gunthermotorcompany.com", "found_on_page": "/", "extractor": "schema_org", "address": "1800 S State Rd 7"}
+{"company_id": "80283513543", "domain": "https://baysideautogroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "109 Auto Drive"}
+{"company_id": "158267204332", "domain": "https://washauto.net", "found_on_page": "https://www.washauto.net/contactus", "extractor": "firecrawl", "address": "307 Washington Rd"}
+{"company_id": "228940836544", "domain": "https://piazzamgmt.com", "found_on_page": "https://piazzamgmt.com", "extractor": "firecrawl", "address": "1260 Wilmington Pike"}
+{"company_id": "228984223456", "domain": "https://laurelautogroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "6100 933 Eisenhower Blvd"}
+{"company_id": "80341421755", "domain": "https://greendaleautomall.com", "found_on_page": "/", "extractor": "schema_org", "address": "88 W Boylston St"}
+{"company_id": "80362163943", "domain": "https://gatesautomotive.com", "found_on_page": "https://www.gatesautomotive.com/contact.htm", "extractor": "firecrawl", "address": "640 W. Ireland Road"}
+{"company_id": "80332108510", "domain": "https://stephenscjd.com", "found_on_page": "/", "extractor": "schema_org", "address": "200 Northside Drive"}
+{"company_id": "80317717200", "domain": "https://tropicalauto.com.au", "found_on_page": "https://tropicalauto.com.au", "extractor": "firecrawl", "address": "6 Alexandra St"}
+{"company_id": "80355335923", "domain": "https://jnag.com", "found_on_page": "https://jnag.com", "extractor": "firecrawl", "address": "600 Puuloa Rd"}
+{"company_id": "80317717202", "domain": "https://iracars.com", "found_on_page": "https://www.iracars.com/about-us", "extractor": "firecrawl", "address": "97 Andover St"}
+{"company_id": "80328517308", "domain": "https://mangino.com", "found_on_page": "https://mangino.com", "extractor": "firecrawl", "address": "4447 St Hwy 30"}
+{"company_id": "80332108512", "domain": "https://patrickmotors.com", "found_on_page": "/", "extractor": "page_regex", "address": "5510 421 Washington St"}
+{"company_id": "80321315551", "domain": "https://wetzelauto.com", "found_on_page": "https://www.wetzelauto.com/contact-us", "extractor": "firecrawl", "address": "5500 National Road East"}
+{"company_id": "80341421762", "domain": "https://moyer.com", "found_on_page": "/", "extractor": "schema_org", "address": "6210 Penn Ave."}
+{"company_id": "80362163949", "domain": "https://carolinaautomotive.com", "found_on_page": "https://www.carolinaautomotive.com/contact-us", "extractor": "firecrawl", "address": "4525 Wilkinson Blvd"}
+{"company_id": "171952314053", "domain": "https://secorauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "575 Broad St."}
+{"company_id": "297765939930", "domain": "https://autosavergroup.com", "found_on_page": "/", "extractor": "footer_regex", "address": "684 Portland Street"}
+{"company_id": "80317717210", "domain": "https://bobvalenti.com", "found_on_page": "/", "extractor": "page_regex", "address": "72 Jerry Browne Rd"}
+{"company_id": "80332108517", "domain": "https://vannyorkauto.com", "found_on_page": "/", "extractor": "footer_regex", "address": "422 Eastchester Drive"}
+{"company_id": "80365716198", "domain": "https://rizza.com", "found_on_page": "/", "extractor": "footer_regex", "address": "8425 West 159th Street"}
+{"company_id": "80283513550", "domain": "https://alpacker.com", "found_on_page": "/", "extractor": "footer_regex", "address": "1530 North Military Trail"}
+{"company_id": "80315912914", "domain": "https://sloaneautos.com", "found_on_page": "/", "extractor": "footer_regex", "address": "527 North Easton Road"}
+{"company_id": "80328517314", "domain": "https://delautogroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "1644 LANCASTER AVE"}
+{"company_id": "80332108519", "domain": "https://williamsauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "8201 South Blvd."}
+{"company_id": "80283513553", "domain": "https://moranautomotive.com", "found_on_page": "/", "extractor": "footer_regex", "address": "35500 Gratiot Avenue"}
+{"company_id": "80362163952", "domain": "https://maverickmotorgroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "3300 119 Monadnock Highway"}
+{"company_id": "228159812312", "domain": "https://tommasano.com", "found_on_page": "https://www.tommasano.com/contact-us/", "extractor": "firecrawl", "address": "841 E Wyomissing Blvd"}
+{"company_id": "80315912909", "domain": "https://westernmotor.com", "found_on_page": "https://www.westernmotor.com/contact.htm", "extractor": "firecrawl", "address": "501 E Fulton St"}
+{"company_id": "80341421771", "domain": "https://poageautogroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "205078 4300 Broadway St."}
+{"company_id": "80315912916", "domain": "https://newhollandauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "508 W Main St"}
+{"company_id": "80323118827", "domain": "https://bayouautomotive.com", "found_on_page": "/", "extractor": "page_regex", "address": "8000 Bayou CDJR 985-652-9600 Belle Terre Blvd."}
+{"company_id": "80323118832", "domain": "https://driversvillage.com", "found_on_page": "/", "extractor": "page_regex", "address": "5885 East Circle Drive"}
+{"company_id": "80333913791", "domain": "https://blakefauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "110 N Access Rd."}
+{"company_id": "80279914204", "domain": "https://royalauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "1525 Howard Street"}
+{"company_id": "249083862721", "domain": "https://dchauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "741211 24650 Calabasas Rd."}
+{"company_id": "80355336906", "domain": "https://kerryautomotive.com", "found_on_page": "/", "extractor": "page_regex", "address": "155 W. Kemper Road"}
+{"company_id": "80321315572", "domain": "https://a1carriages.co.uk", "found_on_page": "/", "extractor": "schema_org", "address": "Crayford Road"}
+{"company_id": "80281720566", "domain": "https://houseredwing.com", "found_on_page": "/", "extractor": "page_regex", "address": "2222 Visit Store House Cadillac 3700 Frontage Road"}
+{"company_id": "80355336922", "domain": "https://sydneycitysuzuki.com.au", "found_on_page": "/", "extractor": "schema_org", "address": "60 O'Riordan Street"}
+{"company_id": "80341421797", "domain": "https://autobahnfw.com", "found_on_page": "/", "extractor": "footer_regex", "address": "5602 Address 3000 Westside Drive"}
+{"company_id": "80355336924", "domain": "https://centurymtairy.com", "found_on_page": "/", "extractor": "footer_regex", "address": "302 Century Drive"}
+{"company_id": "80330318582", "domain": "https://atlanticautogroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "8121 6820 Tilton Road"}
+{"company_id": "158267036381", "domain": "https://www.kocourekauto.com/used-inventory/index.htm", "found_on_page": "/", "extractor": "page_regex", "address": "1986 152200 Morning Glory Ln"}
+{"company_id": "80355336938", "domain": "https://coastalsaves.com", "found_on_page": "/", "extractor": "page_regex", "address": "9516 8559 Ocean Highway"}
+{"company_id": "80321316557", "domain": "https://nalleycars.com", "found_on_page": "/", "extractor": "page_regex", "address": "2905 Premier Pkwy"}
+{"company_id": "80328517360", "domain": "https://stuckeyautomotive.com", "found_on_page": "/", "extractor": "schema_org", "address": "899 Plank Rd"}
+{"company_id": "80279915209", "domain": "https://mosescars.com", "found_on_page": "/", "extractor": "footer_regex", "address": "401 MacCorkle Ave"}
+{"company_id": "80321316565", "domain": "https://watermark.auto", "found_on_page": "/", "extractor": "page_regex", "address": "2611 Blue Heron Drive"}
+{"company_id": "260594264788", "domain": "https://rkautogroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "502 N. Delsea Dr"}
+{"company_id": "80365717183", "domain": "https://rt61classics.com", "found_on_page": "/", "extractor": "footer_regex", "address": "200 Pinebrook Place"}
+{"company_id": "80330319569", "domain": "https://bannerauto.com", "found_on_page": "/", "extractor": "schema_org", "address": "12542 Veterans Memorial Pkwy"}
+{"company_id": "80317718225", "domain": "https://cityautomall.com", "found_on_page": "/", "extractor": "page_regex", "address": "100 W Coliseum Blvd"}
+{"company_id": "80328518345", "domain": "https://tgscarsales.co.uk", "found_on_page": "/", "extractor": "schema_org", "address": "J &amp; Z Trading Estate, Gas Works"}
+{"company_id": "80362165948", "domain": "https://chapmanaz.com", "found_on_page": "/", "extractor": "page_regex", "address": "4600 E 22nd St."}
+{"company_id": "80362165969", "domain": "https://easterns.com", "found_on_page": "/", "extractor": "page_regex", "address": "100 Baughmans Ln"}
+{"company_id": "80315914947", "domain": "https://foothillsmarine.com", "found_on_page": "/", "extractor": "footer_regex", "address": "1331 N. Green Street"}
+{"company_id": "80321317578", "domain": "https://jimclick.com", "found_on_page": "/", "extractor": "page_regex", "address": "850 W Auto Mall Dr"}
+{"company_id": "80355337976", "domain": "https://donjohnsonmotors.com", "found_on_page": "/", "extractor": "footer_regex", "address": "734 West Avenue"}
+{"company_id": "80321317594", "domain": "https://mitchellauto.com", "found_on_page": "/", "extractor": "footer_regex", "address": "1640 East Park Ave."}
+{"company_id": "80281722580", "domain": "https://watermarkautogroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "2611 Blue Heron Drive"}
+{"company_id": "80281722587", "domain": "https://monmotors.com", "found_on_page": "/", "extractor": "schema_org", "address": "Mon House,"}

@@ -1,0 +1,216 @@
+/Users/kaustubhchauhan/Documents/Claude/Projects/HB Cleaup / Enrichment/spyne-enrichment/.venv/lib/python3.14/site-packages/firecrawl/v2/types.py:979: UserWarning: Field name "json" in "MonitorPageDiff" shadows an attribute in parent "BaseModel"
+  class MonitorPageDiff(BaseModel):
+/Users/kaustubhchauhan/Documents/Claude/Projects/HB Cleaup / Enrichment/spyne-enrichment/.venv/lib/python3.14/site-packages/firecrawl/v2/types.py:994: UserWarning: Field name "json" in "MonitorPageSnapshot" shadows an attribute in parent "BaseModel"
+  class MonitorPageSnapshot(BaseModel):
+2026-05-28 19:24:18,169 INFO Fetched 150 Independent companies (total in scope: 51345)
+2026-05-28 19:24:18,170 INFO To process: 50 | Already done: 0 | In scope: 51345
+2026-05-28 19:24:18,171 INFO   80332107495 — smithautogroup.com
+2026-05-28 19:24:18,171 INFO   80276316916 — kennykent.com
+2026-05-28 19:24:18,171 INFO   80323117769 — prestoncars.com
+2026-05-28 19:24:18,171 INFO   80362162934 — grandauto.net
+2026-05-28 19:24:18,171 INFO   297651268305 — morganautomotive.biz
+2026-05-28 19:24:19,876 INFO   Address via schema_org on /
+2026-05-28 19:24:20,556 INFO   Updated 297651268305: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:20,557 INFO   80281719515 — shepherdsfamilyauto.com
+2026-05-28 19:24:20,721 INFO   Address via schema_org on /
+2026-05-28 19:24:21,416 INFO   Updated 80323117769: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 19:24:21,416 INFO   80332107499 — powellwatson.com
+2026-05-28 19:24:21,741 INFO   Firecrawl map picked: https://www.smithautogroup.com/contact.htm (score=100)
+2026-05-28 19:24:21,833 INFO   Firecrawl map picked: https://www.kennykent.com/dealership/directions.htm (score=85)
+2026-05-28 19:24:23,300 INFO   Address via schema_org on /
+2026-05-28 19:24:24,038 INFO   Updated 80332107499: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:24,038 INFO   80315911884 — kemna.com
+2026-05-28 19:24:25,498 INFO   Address via schema_org on /
+2026-05-28 19:24:26,181 INFO   Updated 80315911884: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:26,181 INFO   80279913180 — keystonemotors.com
+2026-05-28 19:24:27,306 INFO   Address via schema_org on /
+2026-05-28 19:24:27,981 INFO   Updated 80279913180: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 19:24:27,981 INFO   152599777990 — landrovertreasurecoast.com
+2026-05-28 19:24:29,674 INFO   Address via firecrawl on https://www.smithautogroup.com/contact.htm
+2026-05-28 19:24:30,397 INFO   Updated 80332107495: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:30,428 INFO   80323117787 — victorydyersburg.com
+2026-05-28 19:24:31,546 INFO   Firecrawl map picked: https://www.grandauto.net/contact (score=100)
+2026-05-28 19:24:32,324 INFO   Address via firecrawl on https://www.kennykent.com/dealership/directions.htm
+2026-05-28 19:24:34,617 INFO   Updated 80276316916: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:34,626 INFO   80317716200 — davisauto.com
+2026-05-28 19:24:35,052 INFO   Firecrawl map picked: https://www.shepherdsfamilyauto.com/contact-us (score=100)
+2026-05-28 19:24:37,173 INFO   Address via page_regex on /
+2026-05-28 19:24:37,888 INFO   Updated 80317716200: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 19:24:37,889 INFO   80279913188 — bwalkauto.com
+2026-05-28 19:24:41,253 INFO   Address via firecrawl on https://www.grandauto.net/contact
+2026-05-28 19:24:41,856 INFO   Updated 80362162934: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:41,856 INFO   80276317884 — jeffengland.net
+2026-05-28 19:24:42,633 INFO   Address via page_regex on /
+2026-05-28 19:24:42,824 INFO   Address via schema_org on /
+2026-05-28 19:24:43,306 INFO   Updated 80279913188: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 19:24:43,307 INFO   80317716202 — darcymotors.com
+2026-05-28 19:24:44,059 INFO   Firecrawl map picked: https://www.landrovertreasurecoast.com/about-us/staff (score=80)
+2026-05-28 19:24:44,343 INFO   Updated 80276317884: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:44,343 INFO   154437471980 — lillistonautogroup.com
+2026-05-28 19:24:45,213 INFO   Address via firecrawl on https://www.shepherdsfamilyauto.com/contact-us
+2026-05-28 19:24:45,921 INFO   Updated 80281719515: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:45,922 INFO   80333912768 — bayridgecars.com
+2026-05-28 19:24:45,996 WARNING Firecrawl map failed for https://victorydyersburg.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 6, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 33s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:24:47,220 INFO   Address via schema_org on /
+2026-05-28 19:24:47,912 INFO   Updated 80333912768: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:47,913 INFO   80355335881 — freelandauto.com
+2026-05-28 19:24:53,573 INFO   Address via firecrawl on https://victorydyersburg.com
+2026-05-28 19:24:54,201 INFO   Updated 80323117787: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:54,202 INFO   80321314553 — baywayautogroup.com
+2026-05-28 19:24:54,307 WARNING Firecrawl map failed for https://darcymotors.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 7, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 25s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:24:54,345 INFO   Address via firecrawl on https://www.landrovertreasurecoast.com/about-us/staff
+2026-05-28 19:24:55,031 INFO   Updated 152599777990: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:55,032 INFO   80332108479 — crumpreese.com
+2026-05-28 19:24:55,075 WARNING Firecrawl map failed for https://lillistonautogroup.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 8, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 24s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:24:58,076 INFO   Address via page_regex on /
+2026-05-28 19:24:58,760 INFO   Updated 80332108479: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:24:58,760 INFO   158267048696 — glakesautogroup.com
+2026-05-28 19:24:59,365 INFO   Address via schema_org on /
+2026-05-28 19:25:00,071 INFO   Updated 158267048696: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 19:25:00,071 INFO   80281719544 — autogiants.com
+2026-05-28 19:25:03,332 WARNING Firecrawl map failed for https://freelandauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 9, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 16s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:03,360 INFO   Updated 154437471980: ['hs_logo_url', 'boardline_number']
+2026-05-28 19:25:03,360 INFO   80279913202 — robert-green.com
+2026-05-28 19:25:05,903 INFO   Address via footer_regex on /
+2026-05-28 19:25:06,577 INFO   Updated 80279913202: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:06,578 INFO   80362163922 — traderbobsidaho.com
+2026-05-28 19:25:07,473 INFO   Address via firecrawl on https://darcymotors.com
+2026-05-28 19:25:08,198 WARNING Firecrawl map failed for https://baywayautogroup.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 10, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 11s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:08,203 INFO   Updated 80317716202: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:08,206 INFO   80341420776 — vancouverautogroup.com
+2026-05-28 19:25:08,550 INFO   Address via microdata on /
+2026-05-28 19:25:09,306 INFO   Updated 80362163922: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:09,306 INFO   80330317547 — charper.com
+2026-05-28 19:25:10,824 INFO   No data extracted for 80355335881
+2026-05-28 19:25:10,825 INFO   242685031133 — scottcautos.com
+2026-05-28 19:25:11,608 WARNING Firecrawl map failed for https://autogiants.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 8s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:12,379 WARNING Firecrawl extract failed for https://autogiants.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 11, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 10s, resets at Thu May 28 2026 13:55:22 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:12,380 INFO   No data extracted for 80281719544
+2026-05-28 19:25:12,381 INFO   80279913207 — moonauto.com
+2026-05-28 19:25:13,175 WARNING Firecrawl map failed for https://vancouverautogroup.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 6s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:13,979 WARNING Firecrawl extract failed for https://vancouverautogroup.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 12, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 9s, resets at Thu May 28 2026 13:55:22 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:13,981 INFO   No data extracted for 80341420776
+2026-05-28 19:25:13,982 INFO   80321315534 — mirak.com
+2026-05-28 19:25:14,765 WARNING Firecrawl map failed for https://charper.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:15,334 INFO   Address via schema_org on /
+2026-05-28 19:25:15,515 WARNING Firecrawl extract failed for https://charper.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 13, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 7s, resets at Thu May 28 2026 13:55:22 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:15,803 INFO   Address via firecrawl on https://baywayautogroup.com
+2026-05-28 19:25:16,031 INFO   Updated 242685031133: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:16,032 INFO   80315911918 — jimglover.com
+2026-05-28 19:25:16,234 INFO   Updated 80330317547: ['hs_logo_url']
+2026-05-28 19:25:16,235 INFO   80333912801 — claycars.com
+2026-05-28 19:25:16,321 WARNING Firecrawl map failed for https://moonauto.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 3s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:16,471 INFO   Updated 80321314553: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 19:25:16,473 INFO   80333912802 — winegardnerauto.com
+2026-05-28 19:25:17,133 WARNING Firecrawl extract failed for https://moonauto.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 14, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 5s, resets at Thu May 28 2026 13:55:22 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:17,140 INFO   No data extracted for 80279913207
+2026-05-28 19:25:17,150 INFO   80315911921 — https://www.dicksmith.com
+2026-05-28 19:25:17,786 WARNING Firecrawl map failed for https://claycars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:17,966 WARNING Firecrawl map failed for https://jimglover.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 1s, resets at Thu May 28 2026 13:55:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:18,538 WARNING Firecrawl extract failed for https://claycars.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 15, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, resets at Thu May 28 2026 13:55:22 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:18,539 INFO   No data extracted for 80333912801
+2026-05-28 19:25:18,541 INFO   80328516331 — harnishautofamily.com
+2026-05-28 19:25:18,724 WARNING Firecrawl extract failed for https://jimglover.com: Rate Limit Exceeded: Failed to extract. Rate limit exceeded. Consumed (req/min): 16, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 4s, resets at Thu May 28 2026 13:55:22 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:25:18,732 INFO   No data extracted for 80315911918
+2026-05-28 19:25:18,770 INFO   80276317899 — shakerautogroup.com
+2026-05-28 19:25:18,900 INFO   Address via page_regex on /
+2026-05-28 19:25:19,349 INFO   Address via schema_org on /
+2026-05-28 19:25:19,651 INFO   Updated 80321315534: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:19,651 INFO   80365716194 — beavercountyauto.com
+2026-05-28 19:25:20,139 INFO   Updated 80333912802: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:20,139 INFO   157819272905 — route146autosales.com
+2026-05-28 19:25:21,423 INFO   Address via schema_org on /
+2026-05-28 19:25:22,150 INFO   Address via page_regex on /
+2026-05-28 19:25:22,152 INFO   Updated 80328516331: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 19:25:22,152 INFO   80283513537 — dickdyeronline.com
+2026-05-28 19:25:22,234 INFO   Address via microdata on /
+2026-05-28 19:25:22,641 INFO   Firecrawl map picked: https://www.dicksmith.com/contact-us (score=100)
+2026-05-28 19:25:22,910 INFO   Updated 80276317899: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:22,911 INFO   80315911927 — wagnermotors.com
+2026-05-28 19:25:23,150 INFO   Updated 157819272905: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:23,150 INFO   158267076328 — lralx.com
+2026-05-28 19:25:25,862 INFO   Address via page_regex on /
+2026-05-28 19:25:26,099 INFO   Address via page_regex on /
+2026-05-28 19:25:26,627 INFO   Updated 80283513537: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:26,627 INFO   80341420786 — ourismanva.com
+2026-05-28 19:25:26,929 INFO   Updated 80365716194: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:26,929 INFO   80321315542 — keyauto.com
+2026-05-28 19:25:27,215 INFO   Address via page_regex on /
+2026-05-28 19:25:28,030 INFO   Updated 80315911927: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:28,030 INFO   80281720520 — drivepremier.com
+2026-05-28 19:25:31,682 INFO   Address via page_regex on /
+2026-05-28 19:25:32,430 INFO   Updated 80321315542: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:32,430 INFO   80323118795 — battlefieldauto.com
+2026-05-28 19:25:33,131 INFO   Address via firecrawl on https://www.dicksmith.com/contact-us
+2026-05-28 19:25:33,277 INFO   Address via page_regex on /
+2026-05-28 19:25:33,857 INFO   Updated 80315911921: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:33,857 INFO   80328516336 — bobking.com
+2026-05-28 19:25:33,988 INFO   Updated 80341420786: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:33,988 INFO   157819434704 — sullivanautomotive.com
+2026-05-28 19:25:35,750 INFO   Firecrawl map picked: https://www.drivepremier.com/contact.htm (score=100)
+2026-05-28 19:25:37,718 INFO   Address via page_regex on /
+2026-05-28 19:25:38,520 INFO   Updated 80323118795: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:38,521 INFO   80279914178 — leithcars.com
+2026-05-28 19:25:44,296 INFO   Address via page_regex on /
+2026-05-28 19:25:45,162 INFO   Updated 80279914178: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:45,163 INFO   159970974455 — autobarnimports.com
+2026-05-28 19:25:46,262 INFO   Address via firecrawl on https://www.drivepremier.com/contact.htm
+2026-05-28 19:25:47,019 INFO   Updated 80281720520: ['address', 'city', 'state', 'country', 'zip']
+2026-05-28 19:25:47,020 INFO   80283513541 — www.sportautomotive.com
+2026-05-28 19:25:49,562 INFO   Address via page_regex on /
+2026-05-28 19:25:50,270 INFO   Updated 80283513541: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:25:50,270 INFO   80279914181 — basilcars.com
+2026-05-28 19:25:50,409 INFO   Address via firecrawl on https://lralx.com
+2026-05-28 19:25:51,269 INFO   Updated 158267076328: ['hs_logo_url', 'address', 'city', 'state', 'country', 'boardline_number']
+2026-05-28 19:25:55,789 INFO   Firecrawl map picked: https://www.sullivanautomotive.com/contact.htm (score=100)
+2026-05-28 19:25:58,355 INFO   No data extracted for 80328516336
+2026-05-28 19:25:59,066 WARNING Firecrawl map failed for https://autobarnimports.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 6, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 20s, resets at Thu May 28 2026 13:56:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:26:06,186 INFO   Address via firecrawl on https://www.sullivanautomotive.com/contact.htm
+2026-05-28 19:26:06,981 WARNING Firecrawl map failed for https://basilcars.com: Rate Limit Exceeded: Failed to map. Rate limit exceeded. Consumed (req/min): 7, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 12s, resets at Thu May 28 2026 13:56:19 GMT+0000 (Coordinated Universal Time) - No additional error details provided.
+2026-05-28 19:26:07,022 INFO   Updated 157819434704: ['address', 'city', 'state', 'country', 'zip']
+2026-05-28 19:26:10,334 INFO   Updated 159970974455: ['hs_logo_url', 'boardline_number']
+2026-05-28 19:26:20,338 INFO   Address via firecrawl on https://basilcars.com
+2026-05-28 19:26:21,195 INFO   Updated 80279914181: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 19:26:21,462 INFO ✅ Enrichment complete
+2026-05-28 19:26:21,473 INFO Summary printed above
+
+═══ Enrichment Summary ═══
+Filter:              Independent (website_status=Relevant, domain known)
+Total in scope:      51345
+Processed this run:  50
+Skipped (done):      0
+Errors:              0
+
+Per-field hit rate:
+  address:            80.0%  (40/50)
+  city:               80.0%  (40/50)
+  state:              80.0%  (40/50)
+  zip:                78.0%  (39/50)
+  hs_logo_url:        66.0%  (33/50)
+  boardline_number:   66.0%  (33/50)
+
+Address found on:
+  /                    27
+  https://www.smithautogroup.com/contact.htm 1
+  https://www.kennykent.com/dealership/directions.htm 1
+  https://www.grandauto.net/contact 1
+  https://www.shepherdsfamilyauto.com/contact-us 1
+  https://victorydyersburg.com 1
+  https://www.landrovertreasurecoast.com/about-us/staff 1
+  https://darcymotors.com 1
+  https://baywayautogroup.com 1
+  https://www.dicksmith.com/contact-us 1
+  https://www.drivepremier.com/contact.htm 1
+  https://lralx.com    1
+  https://www.sullivanautomotive.com/contact.htm 1
+  https://basilcars.com 1
+
+Address extractor breakdown:
+  firecrawl            13
+  page_regex           13
+  schema_org           11
+  microdata            2
+  footer_regex         1
+
+Firecrawl credits used: 27  (map: 10, extract: 17)
+═══════════════════════════

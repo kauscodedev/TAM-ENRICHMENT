@@ -1,0 +1,108 @@
+/Users/kaustubhchauhan/Documents/Claude/Projects/HB Cleaup / Enrichment/spyne-enrichment/.venv/lib/python3.14/site-packages/firecrawl/v2/types.py:979: UserWarning: Field name "json" in "MonitorPageDiff" shadows an attribute in parent "BaseModel"
+  class MonitorPageDiff(BaseModel):
+/Users/kaustubhchauhan/Documents/Claude/Projects/HB Cleaup / Enrichment/spyne-enrichment/.venv/lib/python3.14/site-packages/firecrawl/v2/types.py:994: UserWarning: Field name "json" in "MonitorPageSnapshot" shadows an attribute in parent "BaseModel"
+  class MonitorPageSnapshot(BaseModel):
+2026-05-28 18:27:38,745 INFO Fetched 60 Independent companies (total in scope: 51345)
+2026-05-28 18:27:38,747 INFO To process: 20 | Already done: 19 | In scope: 51345
+2026-05-28 18:27:38,747 INFO [1/20] 80332107495 — smithautogroup.com
+2026-05-28 18:27:45,804 INFO   Firecrawl map picked: https://www.smithautogroup.com/contact.htm (score=100)
+2026-05-28 18:27:53,513 INFO   Address via firecrawl on https://www.smithautogroup.com/contact.htm
+2026-05-28 18:27:55,087 INFO   Updated 80332107495: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:27:55,593 INFO [2/20] 80323117769 — prestoncars.com
+2026-05-28 18:27:59,732 INFO   Address via schema_org on /
+2026-05-28 18:28:02,163 INFO   Updated 80323117769: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:28:02,667 INFO [3/20] 80362162934 — grandauto.net
+2026-05-28 18:28:12,046 INFO   Firecrawl map picked: https://www.grandauto.net/contact (score=100)
+2026-05-28 18:28:19,648 INFO   Address via firecrawl on https://www.grandauto.net/contact
+2026-05-28 18:28:20,370 INFO   Updated 80362162934: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:28:20,874 INFO [4/20] 297651268305 — morganautomotive.biz
+2026-05-28 18:28:24,391 INFO   Address via schema_org on /
+2026-05-28 18:28:25,097 INFO   Updated 297651268305: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:28:25,602 INFO [5/20] 80281719515 — shepherdsfamilyauto.com
+2026-05-28 18:28:37,689 INFO   Firecrawl map picked: https://www.shepherdsfamilyauto.com/contact-us (score=100)
+2026-05-28 18:28:51,150 INFO   Address via firecrawl on https://www.shepherdsfamilyauto.com/contact-us
+2026-05-28 18:28:51,848 INFO   Updated 80281719515: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:28:52,351 INFO [6/20] 80332107499 — powellwatson.com
+2026-05-28 18:28:56,322 INFO   Address via schema_org on /
+2026-05-28 18:28:57,106 INFO   Updated 80332107499: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:28:57,612 INFO [7/20] 80315911884 — kemna.com
+2026-05-28 18:29:00,261 INFO   Address via schema_org on /
+2026-05-28 18:29:00,916 INFO   Updated 80315911884: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:29:01,417 INFO [8/20] 80279913180 — keystonemotors.com
+2026-05-28 18:29:04,487 INFO   Address via schema_org on /
+2026-05-28 18:29:06,111 INFO   Updated 80279913180: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:29:06,617 INFO [9/20] 152599777990 — landrovertreasurecoast.com
+2026-05-28 18:29:20,026 INFO   Firecrawl map picked: https://www.landrovertreasurecoast.com/about-us/staff (score=80)
+2026-05-28 18:29:30,732 INFO   Address via firecrawl on https://www.landrovertreasurecoast.com/about-us/staff
+2026-05-28 18:29:31,481 INFO   Updated 152599777990: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:29:31,987 INFO [10/20] 80323117787 — victorydyersburg.com
+2026-05-28 18:29:45,430 INFO   Address via firecrawl on https://victorydyersburg.com
+2026-05-28 18:29:46,247 INFO   Updated 80323117787: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:29:46,749 INFO [11/20] 80317716200 — davisauto.com
+2026-05-28 18:29:50,269 INFO   Address via page_regex on /
+2026-05-28 18:29:52,533 INFO   Updated 80317716200: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:29:53,033 INFO [12/20] 80279913188 — bwalkauto.com
+2026-05-28 18:30:00,737 INFO   Address via page_regex on /
+2026-05-28 18:30:05,137 INFO   Updated 80279913188: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip']
+2026-05-28 18:30:05,653 INFO [13/20] 80276317884 — jeffengland.net
+2026-05-28 18:30:07,975 INFO   Address via schema_org on /
+2026-05-28 18:30:08,984 INFO   Updated 80276317884: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:30:09,490 INFO [14/20] 80317716202 — darcymotors.com
+2026-05-28 18:30:44,248 INFO   Firecrawl map picked: https://www.darcymotors.com/contact-us (score=100)
+2026-05-28 18:31:00,620 INFO   Address via firecrawl on https://www.darcymotors.com/contact-us
+2026-05-28 18:31:01,380 INFO   Updated 80317716202: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:31:01,885 INFO [15/20] 154437471980 — lillistonautogroup.com
+2026-05-28 18:31:40,195 INFO   Updated 154437471980: ['hs_logo_url', 'boardline_number']
+2026-05-28 18:31:40,703 INFO [16/20] 80333912768 — bayridgecars.com
+2026-05-28 18:31:43,367 INFO   Address via schema_org on /
+2026-05-28 18:31:44,037 INFO   Updated 80333912768: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:31:44,541 INFO [17/20] 80355335881 — freelandauto.com
+2026-05-28 18:31:51,969 INFO   Firecrawl map picked: https://www.freelandauto.com/contact.htm (score=100)
+2026-05-28 18:32:08,970 INFO   Address via firecrawl on https://www.freelandauto.com/contact.htm
+2026-05-28 18:32:10,582 INFO   Updated 80355335881: ['address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:32:11,087 INFO [18/20] 80321314553 — baywayautogroup.com
+2026-05-28 18:32:31,061 INFO   Firecrawl map picked: https://www.baywayautogroup.com/contactus.aspx (score=100)
+2026-05-28 18:32:50,910 INFO   Address via firecrawl on https://www.baywayautogroup.com/contactus.aspx
+2026-05-28 18:32:51,607 INFO   Updated 80321314553: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:32:52,109 INFO [19/20] 80332108479 — crumpreese.com
+2026-05-28 18:32:57,902 INFO   Address via page_regex on /
+2026-05-28 18:32:59,354 INFO   Updated 80332108479: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:32:59,857 INFO [20/20] 158267048696 — glakesautogroup.com
+2026-05-28 18:33:00,696 INFO   Address via schema_org on /
+2026-05-28 18:33:02,008 INFO   Updated 158267048696: ['hs_logo_url', 'address', 'city', 'state', 'country', 'zip', 'boardline_number']
+2026-05-28 18:33:02,517 INFO ✅ Enrichment complete
+2026-05-28 18:33:02,521 INFO Summary printed above
+
+═══ Enrichment Summary ═══
+Filter:              Independent (website_status=Relevant, domain known)
+Total in scope:      51345
+Processed this run:  20
+Skipped (done):      19
+Errors:              0
+
+Per-field hit rate:
+  address:            95.0%  (19/20)
+  city:               95.0%  (19/20)
+  state:              95.0%  (19/20)
+  zip:                95.0%  (19/20)
+  hs_logo_url:        70.0%  (14/20)
+  boardline_number:   95.0%  (19/20)
+
+Address found on:
+  /                    11
+  https://www.smithautogroup.com/contact.htm 1
+  https://www.grandauto.net/contact 1
+  https://www.shepherdsfamilyauto.com/contact-us 1
+  https://www.landrovertreasurecoast.com/about-us/staff 1
+  https://victorydyersburg.com 1
+  https://www.darcymotors.com/contact-us 1
+  https://www.freelandauto.com/contact.htm 1
+  https://www.baywayautogroup.com/contactus.aspx 1
+
+Address extractor breakdown:
+  firecrawl            8
+  schema_org           8
+  page_regex           3
+
+Firecrawl credits used: 18  (map: 9, extract: 9)
+═══════════════════════════

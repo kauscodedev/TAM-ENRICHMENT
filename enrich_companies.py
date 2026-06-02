@@ -12,7 +12,8 @@ Strategy:
      full-page regex) and pick the highest-scoring address candidate.
   3. If nothing found via free scrape, fall back to Firecrawl /map (to find
      the most relevant URL) + extract (LLM extract on that URL). ~2 credits.
-  4. Always overwrite existing HubSpot values (data is stale).
+  4. Fill-only: skip companies whose address fields are all populated, and never
+     overwrite existing HubSpot address values — only write fields that were blank.
   5. Log every successful extraction to address_sources.jsonl for calibration.
 """
 
