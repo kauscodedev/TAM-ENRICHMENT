@@ -1,0 +1,359 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+---
+
+# Spyne HubSpot Enrichment — Project Context
+
+## Goal
+Enrich HubSpot company records (auto dealerships) by scraping their websites and writing structured data back to HubSpot and Supabase.
+
+## Scope (verified 2026-05-28)
+Starting from 168k raw HubSpot companies, filtered down to:
+
+| Segment | Count | Filter |
+|---|---|---|
+| Independent | 51,345 | website_status=Relevant AND domain known AND type=Independent |
+| Franchise | 23,474 | website_status=Relevant AND domain known AND type=Franchise |
+| **Total in scope** | **74,819** | |
+
+Remaining ~93k records excluded (no domain, or website_status ≠ Relevant) — nothing to scrape.
+
+## Progress (as of 2026-05-28)
+- **50 Independent companies** processed and stored (HubSpot + Supabase)
+- Full Independent run: **not yet started** (51,295 remaining)
+- Franchise run: **not yet started**
+
+---
+
+## Fields Being Enriched
+
+| Field | HubSpot Property | Supabase Column | Notes |
+|---|---|---|---|
+| Street address | `address` | `address` | |
+| City | `city` | `city` | |
+| State | `state` | `state` | 2-letter US abbreviation |
+| Country | `country` | `country` | Defaults to "US" |
+| ZIP | `zip` | `zip` | |
+| Logo | `hs_logo_url` | `hs_logo_url` | og:image → twitter:image → favicon |
+| Phone | `boardline_number` | `boardline_number` | Digits only — HubSpot type is number |
+| LinkedIn | `linkedin_company_page` | `linkedin_company_page` | Footer social link |
+| Rooftop count | ~~`potential_rooftops`~~ (read-only) | `scraped_rooftop_count` | Count of LocalBusiness schema.org entries |
+
+`potential_rooftops` is a **calculated read-only property** in this HubSpot portal — never attempt to write it. Scraped rooftop count goes to Supabase only.
+
+---
+
+## Data Flow
+
+```
+Website scrape
+    │
+    ├─ free scrape (httpx + BeautifulSoup) — homepage only
+    │       ├─ schema_org extractor     (score 100)
+    │       ├─ microdata extractor      (score  90)
+    │       ├─ footer_regex extractor   (score  80)
+    │       └─ page_regex extractor     (score  50)
+    │
+    └─ Firecrawl fallback (if free scrape finds no address)
+            ├─ /map  → discover all URLs, score by keyword (1 credit)
+            └─ /extract → LLM extract from best URL (1 credit)
+
+Results written to:
+    ├─ Supabase: company_enrichments  (full record + metadata)
+    └─ HubSpot:  company record       (writeable fields only)
+```
+
+**Always overwrite** — existing HubSpot values are assumed stale. No diff check.
+
+---
+
+## Scraping Strategy
+
+### Page Walk
+Calibration on 50 companies showed **0 hits from intermediate pages** (`/contact`, `/about`, etc. via free scraping). Sites that don't expose schema.org on their homepage also don't produce regex-matchable text on those pages (JS-rendered maps, embedded widgets). Firecrawl's `/map` already discovers the right contact URL.
+
+**Current PAGE_ORDER = `[""]` (homepage only)**
+
+If a full address isn't found on homepage → go straight to Firecrawl fallback.
+
+### Address Extractors (per page, scored highest → lowest)
+
+| Extractor | Score | Method | Hit rate (n=50) |
+|---|---|---|---|
+| `schema_org` | 100 | JSON-LD `LocalBusiness`/`AutoDealer` (handles `@graph`) | 22% |
+| `microdata` | 90 | HTML5 `itemtype="...PostalAddress"` | 4% |
+| `footer_regex` | 80 | Full US address regex inside `<footer>` | 2% |
+| `page_regex` | 50 | Full US address regex on entire page text | 26% |
+| `firecrawl` | — | `/map` + LLM `/extract` fallback | 26% |
+
+Requires **all of street + city + state + zip** to count as a valid address hit.
+
+### Firecrawl Fallback
+Only fires when all free extractors return nothing.
+1. `fc_client.map(url=homepage)` — returns all discoverable URLs on the site (1 credit)
+2. Score URLs by keyword (full `URL_PRIORITY` table):
+
+| Keyword | Score |
+|---|---|
+| `contact` | 100 |
+| `location` | 90 |
+| `find-us`, `directions`, `dealership-info` | 85 |
+| `about` | 80 |
+| `hours` | 70 |
+| `blog`, `news`, `inventory`, `vehicles`, `specials`, `service`, `parts` | −50 |
+3. `fc_client.extract(urls=[top_url], prompt=..., schema=...)` — LLM extract (1 credit)
+
+**~2 credits per fallback.** ~40% of companies need it. Projected total: ~41k of 150k credit budget.
+
+Firecrawl concurrency is rate-limited via `_fc_semaphore = threading.Semaphore(2)` — prevents burst past the 6 req/min free plan limit.
+
+### Calibration Results (n=50 Independent companies)
+
+| Metric | Value |
+|---|---|
+| Address hit rate | 80% |
+| Logo hit rate | 66% |
+| Phone hit rate | 66% |
+| Firecrawl credits/company | 0.54 avg |
+| Complete failures (failed.jsonl) | 7 / 50 |
+
+---
+
+## Concurrency
+
+`ThreadPoolExecutor(max_workers=5)` — 5 companies processed in parallel.
+
+**Thread safety:**
+- `_lock = threading.Lock()` — protects all `RunStats` Counter/int fields and the `done` set
+- `_fc_semaphore = threading.Semaphore(2)` — rate-limits concurrent Firecrawl calls
+- `_thread_local = threading.local()` — each worker gets its own `httpx.Client` (httpx is not thread-safe for concurrent use)
+- `hs_client`, `fc_client`, `sb_client` — shared across threads (SDKs handle per-request state internally)
+- File appends (`address_sources.jsonl`, `failed.jsonl`) — POSIX atomic for small writes, no lock needed
+
+**Observed speedup:** 7× vs sequential (46s vs 324s for 20 companies).
+
+---
+
+## Supabase
+
+**Table:** `company_enrichments` (schema in `supabase_schema.sql`)
+
+**Key design decisions:**
+- `unique(hubspot_company_id)` — upsert on conflict, so re-runs are idempotent
+- RLS disabled — script uses the publishable/anon key (`sb_publishable_...`), not service_role key
+- `scraped_rooftop_count` lives here only (HubSpot field is read-only)
+- `extractor` and `source_page` columns — metadata about how the address was found
+- `pushed_to_hubspot boolean default true` — for future audit of what made it to HubSpot
+
+**Indexes on:** `domain`, `dealership_type`, `enriched_at DESC`, `state`
+
+**Connection:** `SUPABASE_URL` + `SUPABASE_KEY` from `.env`
+
+**Useful queries:**
+```sql
+-- Coverage by state
+select state, count(*) from company_enrichments group by state order by count desc;
+
+-- Extractor breakdown
+select extractor, count(*) from company_enrichments group by extractor order by count desc;
+
+-- Companies without address (failed enrichment)
+select hubspot_company_id, domain from company_enrichments where address is null;
+
+-- Rooftop counts > 1 (multi-location franchise groups)
+select domain, scraped_rooftop_count from company_enrichments where scraped_rooftop_count > 1 order by scraped_rooftop_count desc;
+```
+
+---
+
+## Resume Safety
+- `progress.json` — set of processed company IDs; persisted every 50 companies and on completion
+- Script is safe to restart at any time — skips IDs in progress.json
+- **Do not delete progress.json** between Independent and Franchise runs — they track separate ID spaces but share the same file
+
+---
+
+## Calibration Logging
+Every successful address extraction appends to `address_sources.jsonl`:
+```json
+{"company_id": "...", "domain": "...", "found_on_page": "/", "extractor": "schema_org", "address": "..."}
+```
+
+Failed companies (no address found even via Firecrawl) logged to `failed.jsonl`:
+```json
+{"company_id": "...", "domain": "...", "reason": "no_address_found", "timestamp": "..."}
+```
+
+---
+
+## HubSpot API
+- Private app token — read + write on companies
+- Search API (`search_api.do_search`) with `FilterGroup` for filtered fetch
+- Pagination: 100 per page via `after` cursor; 0.2s delay between pages
+- Write: `basic_api.update` one company at a time
+- `boardline_number` flow: extracted as formatted string (e.g. `(555) 123-4567`) via `PHONE_RE`; also searched in a ~200-char window around any address match; cast to int digits-only (e.g. `5551234567`) before HubSpot write
+- Fields stripped before write: `potential_rooftops`, `scraped_rooftop_count`, `_extractor`, `_source_page`
+
+---
+
+## Secrets (stored in .env)
+- `HS_TOKEN` — HubSpot private app token
+- `FC_API_KEY` — Firecrawl API key (150k credit budget)
+- `SUPABASE_URL` — Supabase project URL
+- `SUPABASE_KEY` — Supabase publishable/anon key
+- `OPENAI_API_KEY` — available if needed (not currently used)
+
+---
+
+## Phase 2 — Staff/Contact Harvesting (not yet built)
+
+Trigger: after Phase 1 full run completes and address hit rate is validated.
+
+**What:** Scrape staff pages for each company → store contacts in Supabase `staff_contacts_raw` → manual QA → push to HubSpot contacts.
+
+**Pages to check:** `/team`, `/our-team`, `/staff`, `/meet-the-staff`, `/about`, `/about-us`
+
+**Per-contact schema:**
+```
+name, title, email, phone, headshot_url, linkedin_url,
+source_page, company_id, company_domain, extraction_method
+```
+
+**Extraction order:** schema.org `Person` → microdata → card pattern detection → Firecrawl extract
+
+**Supabase table:** `staff_contacts_raw` (DDL to be written when Phase 2 starts)
+
+**HubSpot push:** separate one-off script after manual QA — not part of the live enrichment loop.
+
+---
+
+## Commands
+
+```bash
+# ── One-time setup
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+# Also run supabase_schema.sql once in Supabase SQL Editor
+
+# ── Count companies in scope (1 cheap API call, no processing)
+python3 enrich_companies.py --dealership independent --count-only
+python3 enrich_companies.py --dealership franchise --count-only
+
+# ── Test runs
+python3 enrich_companies.py --dealership independent --limit 20   # smoke test
+python3 enrich_companies.py --dealership independent --limit 100  # calibration
+
+# ── Full production runs (background)
+nohup python3 enrich_companies.py --dealership independent > run_independent_full.log 2>&1 &
+nohup python3 enrich_companies.py --dealership franchise   > run_franchise_full.log   2>&1 &
+
+# ── Specific record IDs (debugging)
+python3 enrich_companies.py --ids 80283533035 80283544275
+
+# ── Monitor progress
+tail -f enrichment.log
+python3 -c "import json; d=json.load(open('progress.json')); print(f'{len(d)} done')"
+
+# ── Inspect calibration data
+python3 -c "
+import json
+from collections import Counter
+pages, extractors = Counter(), Counter()
+for line in open('address_sources.jsonl'):
+    r = json.loads(line)
+    p = 'homepage' if r['found_on_page'] == '/' else ('firecrawl' if r['found_on_page'].startswith('http') else r['found_on_page'])
+    pages[p] += 1
+    extractors[r['extractor']] += 1
+print('Pages:', pages.most_common())
+print('Extractors:', extractors.most_common())
+"
+
+# ── Check failures
+cat failed.jsonl | python3 -c "import sys,json; [print(json.loads(l)['domain']) for l in sys.stdin]"
+
+# ── Supabase row count
+python3 -c "
+from supabase import create_client; import os; from dotenv import load_dotenv
+load_dotenv(dotenv_path='.env')
+sb = create_client(os.environ['SUPABASE_URL'], os.environ['SUPABASE_KEY'])
+r = sb.table('company_enrichments').select('id', count='exact').execute()
+print(f'Supabase rows: {r.count}')
+"
+```
+
+---
+
+## Key Constants
+
+Tuneable values near the top of `enrich_companies.py`:
+
+| Constant | Value | Purpose |
+|---|---|---|
+| `MAX_WORKERS` | 5 | ThreadPoolExecutor concurrency |
+| `MAX_FREE_TIMEOUT` | 10s | httpx timeout for free scrapes |
+| `BATCH_SIZE` | 100 | HubSpot Search API page size |
+| `_fc_semaphore` | `Semaphore(2)` | Max concurrent Firecrawl calls (free plan: 6 req/min) |
+
+`openai` is in `requirements.txt` but **not imported or used in Phase 1** — reserved for Phase 2.
+
+---
+
+## Code Architecture
+
+Single file: `enrich_companies.py`. Key sections:
+
+### HubSpot Fetch
+- `_build_filter_group(dealership_type)` → 3 AND'd filters (website_status + domain + type)
+- `count_filtered_companies(dealership_type)` → single `limit=1` search, reads `resp.total` (near-free)
+- `fetch_filtered_companies(dealership_type, max_fetch)` → paginates via `after` cursor; `max_fetch` short-circuits for `--limit` runs
+- `fetch_companies_by_ids(ids)` → batch read for `--ids` mode
+
+### Extraction Functions
+- `extract_schema_org(soup)` → list of address candidates from JSON-LD; handles `@graph` nesting
+- `extract_microdata(soup)` → HTML5 `itemtype="PostalAddress"` with itemprop children
+- `extract_regex_in(scope)` → `ADDRESS_RE` on any BeautifulSoup scope (footer or full page)
+- `best_address_on_page(soup)` → runs all 4 extractors, returns highest-scoring complete address
+- `extract_logo(soup, base_url)` → og:image → twitter:image → favicon `<link>`
+- `extract_linkedin_url(soup)` → footer `<a href>` matching `linkedin.com/company/`
+- `extract_rooftop_count(soup)` → counts distinct LocalBusiness/AutoDealer JSON-LD entries
+
+### Firecrawl Fallback
+- `firecrawl_map_then_extract(homepage)` → /map (URL discovery) + /extract (LLM)
+- Wrapped in `_fc_semaphore` to prevent rate-limit bursts under concurrency
+- Returns `(data_dict, source_url)`
+
+### Core Enrichment
+- `enrich_company(company)` → returns full updates dict including `_extractor`, `_source_page` (metadata, stripped before HubSpot write), `scraped_rooftop_count` (Supabase only)
+
+### Write Back
+- `upsert_to_supabase(company_id, domain, dealership_type, updates)` → upserts to `company_enrichments`; never raises (failures are warnings)
+- `update_company(company_id, updates)` → strips `SUPABASE_ONLY_FIELDS` + `potential_rooftops` before writing to HubSpot
+
+### Concurrency & Main Loop
+- `process_one(company)` → worker function: enrich → upsert Supabase → write HubSpot
+- Main loop: `ThreadPoolExecutor(max_workers=5)` + `as_completed()` for real-time progress saves
+- `RunStats` + `print_summary()` → end-of-run field hit rates, extractor breakdown, Firecrawl credit usage
+
+### Resume & Logging
+- `load_progress()` / `save_progress(done)` → `progress.json`; saved every 50 completions
+- `log_calibration(record)` → appends to `address_sources.jsonl`
+- `log_failed_company(record)` → appends to `failed.jsonl`
+
+---
+
+## File Map
+
+| File | Purpose |
+|---|---|
+| `enrich_companies.py` | Entire enrichment pipeline (single file) |
+| `supabase_schema.sql` | One-time DDL — run in Supabase SQL Editor |
+| `requirements.txt` | Python dependencies |
+| `.env` | Secrets (HS_TOKEN, FC_API_KEY, SUPABASE_URL, SUPABASE_KEY) |
+| `progress.json` | Resume checkpoint — processed company IDs |
+| `address_sources.jsonl` | Calibration log — per-extraction metadata |
+| `failed.jsonl` | Companies where no address found (for manual review) |
+| `enrichment.log` | Full run log (INFO level) |
+| `run_*.log` | Per-run stdout/stderr from background nohup runs |

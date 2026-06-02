@@ -1,0 +1,8 @@
+hubspot-api-client
+firecrawl-py
+httpx
+beautifulsoup4
+lxml
+python-dotenv
+openai
+supabase
