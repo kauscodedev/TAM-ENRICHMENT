@@ -48,6 +48,10 @@ HS_TOKEN          = os.environ["HS_TOKEN"]
 FC_API_KEY        = os.environ["FC_API_KEY"]
 SUPABASE_URL      = os.environ["SUPABASE_URL"]
 SUPABASE_KEY      = os.environ["SUPABASE_KEY"]
+# Apify token is optional — only the Google Places fallback needs it. The rest of the
+# pipeline (free scrape, Firecrawl, --report) runs without it.
+APIFY_TOKEN       = os.environ.get("APIFY_TOKEN", "")
+APIFY_PLACES_ACTOR = "compass/crawler-google-places"  # Google Maps Scraper
 BATCH_SIZE        = 100
 MAX_FREE_TIMEOUT  = 10
 MAX_WORKERS       = 5
@@ -67,18 +71,114 @@ SUPABASE_ONLY_FIELDS = {"scraped_rooftop_count", "_extractor", "_source_page"}
 PAGE_ORDER = [""]  # homepage only
 
 PROPS_TO_FETCH = [
-    "website", "domain", "type_of_dealership", "website_status",
+    "name", "website", "domain", "type_of_dealership", "website_status",
     "address", "city", "state", "country", "zip",
     "hs_logo_url", "boardline_number", "linkedin_company_page",
+    # Leadership-tracked dashboard fields (the real fill-rate targets)
+    "phone", "state_drop_down", "country_dropdown", "coast",
 ]
 
-# The 6 address fields we check for completeness.
-# A company is skipped if ALL of these are already filled.
+# The 5 free-text address fields scraping/derivation can fill.
+# (country is inferred/defaulted; phone tracked separately below.)
 ADDRESS_FIELDS = {"address", "city", "state", "country", "zip"}
+
+# Fields a scrape/Places lookup can directly find on a site.
+SCRAPE_FIELDS = {"address", "city", "state", "zip", "phone"}
+
+# Fields we never scrape — they are computed from state/country.
+DERIVED_FIELDS = {"state_drop_down", "country_dropdown", "coast"}
+
+# Every leadership-tracked target field. A company is processed if ANY is blank.
+TARGET_FIELDS = {"address", "city", "zip", "phone",
+                 "state_drop_down", "country_dropdown", "coast"}
 
 def missing_address_fields(props: dict) -> set:
     """Return the subset of ADDRESS_FIELDS that are blank/null for this company."""
     return {f for f in ADDRESS_FIELDS if not (props.get(f) or "").strip()}
+
+def _blank(props: dict, field: str) -> bool:
+    """True if a HubSpot property is null/empty for this company."""
+    return not str(props.get(field) or "").strip()
+
+def missing_target_fields(props: dict) -> set:
+    """Subset of TARGET_FIELDS currently blank — drives whether we touch a company."""
+    return {f for f in TARGET_FIELDS if _blank(props, f)}
+
+# ── ENUM MAPPINGS ───────────────────────────────────────────────────────────────
+# HubSpot dropdown (enumeration) properties reject any value not in their option
+# list. Every helper below returns None on no-match so the caller skips the field
+# rather than sending an invalid option (which would 400 the whole update).
+
+US_STATE_ABBREV_TO_NAME = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
+    "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
+    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho",
+    "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+    "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland",
+    "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi",
+    "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+    "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma",
+    "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina",
+    "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah",
+    "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
+    "WI": "Wisconsin", "WY": "Wyoming",
+    # Canada — only Ontario exists as a state_drop_down option
+    "ON": "Ontario",
+}
+# Reverse lookup so full names normalize too (e.g. "California" -> "California").
+_STATE_NAME_SET = {v.lower(): v for v in US_STATE_ABBREV_TO_NAME.values()}
+
+# state_drop_down accepts these exact values (50 states + Ontario). DC is NOT an option.
+STATE_DROPDOWN_OPTIONS = set(US_STATE_ABBREV_TO_NAME.values())
+
+# Time-zone-based East/West/Central split (by majority zone). US only.
+# DC is bucketed East even though it has no state_drop_down option.
+STATE_TO_COAST = {}
+for _abbr in ["WA", "OR", "CA", "NV", "ID", "MT", "WY", "UT", "CO", "AZ", "NM", "AK", "HI"]:
+    STATE_TO_COAST[_abbr] = "West"
+for _abbr in ["ND", "SD", "NE", "KS", "OK", "TX", "MN", "IA", "MO", "AR", "LA",
+              "WI", "IL", "MS", "AL", "TN"]:
+    STATE_TO_COAST[_abbr] = "Central"
+for _abbr in ["ME", "NH", "VT", "MA", "RI", "CT", "NY", "NJ", "PA", "DE", "MD",
+              "DC", "VA", "WV", "NC", "SC", "GA", "FL", "MI", "IN", "KY", "OH"]:
+    STATE_TO_COAST[_abbr] = "East"
+
+# country_dropdown normalization — common scraped/free-text forms -> exact option.
+COUNTRY_NORMALIZE = {
+    "us": "United States", "usa": "United States", "u.s.": "United States",
+    "u.s.a.": "United States", "united states": "United States",
+    "united states of america": "United States", "america": "United States",
+    "ca": "Canada", "can": "Canada", "canada": "Canada",
+}
+
+def _state_to_abbrev(raw: str) -> str | None:
+    """Normalize a raw state string (abbrev or full name) to its 2-letter code."""
+    s = (raw or "").strip()
+    if not s:
+        return None
+    if len(s) == 2 and s.upper() in US_STATE_ABBREV_TO_NAME:
+        return s.upper()
+    full = _STATE_NAME_SET.get(s.lower())
+    if full:
+        for ab, name in US_STATE_ABBREV_TO_NAME.items():
+            if name == full:
+                return ab
+    return None
+
+def to_state_dropdown(raw: str) -> str | None:
+    """Map a raw state (abbrev or name) to an exact state_drop_down option, else None."""
+    ab = _state_to_abbrev(raw)
+    return US_STATE_ABBREV_TO_NAME.get(ab) if ab else None
+
+def to_coast(raw: str) -> str | None:
+    """Map a raw US state to East/West/Central, else None (non-US / unknown)."""
+    ab = _state_to_abbrev(raw)
+    return STATE_TO_COAST.get(ab) if ab else None
+
+def to_country_dropdown(raw: str) -> str | None:
+    """Map a raw country string to an exact country_dropdown option, else None."""
+    return COUNTRY_NORMALIZE.get((raw or "").strip().lower())
 
 # ── LOGGING ───────────────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -118,6 +218,29 @@ _lock = threading.Lock()
 # errors while workers still run in parallel for free scrapes.
 _fc_semaphore = threading.Semaphore(2)
 
+# Cap concurrent Apify actor runs (each spins up a cloud run; keep usage controlled).
+_apify_semaphore = threading.Semaphore(2)
+
+# Lazy Apify client — imported on first use so the rest of the pipeline (and --report)
+# works without apify-client installed or APIFY_TOKEN set.
+_apify_lock = threading.Lock()
+_apify_client = None
+
+def _get_apify():
+    """Return a shared ApifyClient, or None if unavailable (lib missing / no token)."""
+    global _apify_client
+    if not APIFY_TOKEN:
+        return None
+    with _apify_lock:
+        if _apify_client is None:
+            try:
+                from apify_client import ApifyClient
+                _apify_client = ApifyClient(APIFY_TOKEN)
+            except Exception as e:
+                log.warning(f"Apify client unavailable (pip install apify-client?): {e}")
+                _apify_client = False  # sentinel: tried and failed, don't retry
+    return _apify_client or None
+
 # ── STATE ─────────────────────────────────────────────────────────────────────
 class RunStats:
     """Per-run counters for the end-of-run summary."""
@@ -129,6 +252,8 @@ class RunStats:
         self.extractor_hits    = Counter()  # which technique yielded the address
         self.fc_map_credits    = 0
         self.fc_extract_credits = 0
+        self.apify_calls       = 0  # number of Places actor runs
+        self.apify_hits        = 0  # runs that returned a usable (domain-matched) result
 
 stats = RunStats()
 
@@ -507,6 +632,64 @@ def firecrawl_map_then_extract(homepage: str) -> tuple[dict, str]:
             log.warning(f"Firecrawl extract failed for {target_url}: {e}")
             return {}, target_url
 
+# ── APIFY GOOGLE PLACES FALLBACK ──────────────────────────────────────────────
+def _host(url: str) -> str:
+    """Bare registrable-ish host of a URL/domain, lowercased, no www/scheme/path."""
+    h = re.sub(r"^https?://", "", (url or "").strip().lower())
+    h = h.split("/")[0].split("?")[0]
+    return h[4:] if h.startswith("www.") else h
+
+def apify_places_lookup(name: str, website: str,
+                        hint_city: str | None, hint_state: str | None) -> dict | None:
+    """
+    Last-resort structured lookup via the Apify Google Maps Scraper. Searches by company
+    name (+ city/state hint), takes the top place, and ONLY accepts it if the place's
+    website domain matches the company domain — better blank than wrong business.
+    Returns {address, city, state, zip, phone, country} or None.
+    """
+    client = _get_apify()
+    if client is None:
+        return None
+    query = " ".join(p for p in [name, hint_city, hint_state] if p).strip()
+    if not query:
+        return None
+
+    company_host = _host(website)
+    with _apify_semaphore:
+        try:
+            run = client.actor(APIFY_PLACES_ACTOR).call(run_input={
+                "searchStringsArray": [query],
+                "maxCrawledPlacesPerSearch": 1,
+                "language": "en",
+            })
+            with _lock:
+                stats.apify_calls += 1
+            items = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+        except Exception as e:
+            log.warning(f"Apify Places failed for '{query}': {e}")
+            return None
+
+    if not items:
+        return None
+    it = items[0]
+
+    # Domain-match guard: reject if the place's website isn't this company's site.
+    place_host = _host(it.get("website") or "")
+    if not company_host or not place_host or company_host != place_host:
+        log.info(f"  Apify Places result rejected (domain {place_host} != {company_host})")
+        return None
+
+    with _lock:
+        stats.apify_hits += 1
+    return {
+        "address": _norm(it.get("street")),
+        "city":    _norm(it.get("city")),
+        "state":   _norm(it.get("state")),
+        "zip":     _norm(it.get("postalCode")),
+        "phone":   _norm(it.get("phone")),
+        "country": _norm(it.get("countryCode")) or "US",
+    }
+
 # ── CORE ENRICHMENT ───────────────────────────────────────────────────────────
 def normalize_website(website: str) -> str:
     website = (website or "").strip().rstrip("/")
@@ -516,82 +699,142 @@ def normalize_website(website: str) -> str:
         website = "https://" + website
     return website
 
+def _apply_derived(updates: dict, props: dict, state_val: str, country_val: str):
+    """
+    Fill the enum/derived dashboard fields (state_drop_down, coast, country_dropdown)
+    from a state/country value — fill-only. Each helper returns None on no-match so we
+    never write an invalid enumeration option. Won't clobber a value already set this run.
+    """
+    if state_val:
+        if _blank(props, "state_drop_down") and "state_drop_down" not in updates:
+            sd = to_state_dropdown(state_val)
+            if sd:
+                updates["state_drop_down"] = sd
+        if _blank(props, "coast") and "coast" not in updates:
+            co = to_coast(state_val)
+            if co:
+                updates["coast"] = co
+    if country_val:
+        if _blank(props, "country_dropdown") and "country_dropdown" not in updates:
+            cd = to_country_dropdown(country_val)
+            if cd:
+                updates["country_dropdown"] = cd
+
 def enrich_company(company) -> dict | None:
     props   = company.properties
     website = normalize_website(props.get("website") or props.get("domain", ""))
-    if not website:
-        return None
 
-    missing = missing_address_fields(props)
+    missing = missing_target_fields(props)
     if not missing:
-        log.info(f"  Skipping — all address fields already filled")
+        log.info("  Skipping — all 7 target fields already filled")
         return None
 
-    log.info(f"  Missing fields: {missing}")
+    log.info(f"  Missing target fields: {missing}")
 
     updates = {}
     found_on_page = None
     found_via = None
+    phone_val = None  # formatted phone string from any source
 
-    # Walk pages in priority order; stop at first complete address
-    for path in PAGE_ORDER:
-        url = website + path
-        soup = free_scrape(url)
-        if soup is None:
-            continue
+    # ── Step 1: derive enum/coast fields from data HubSpot ALREADY has ($0, no network)
+    _apply_derived(updates, props, props.get("state"), props.get("country"))
 
-        # Always grab logo, LinkedIn, and rooftop count from homepage
-        if path == "":
-            if not updates.get("hs_logo_url"):
-                logo = extract_logo(soup, website)
-                if logo:
-                    updates["hs_logo_url"] = logo
-            if not updates.get("linkedin_company_page"):
-                li = extract_linkedin_url(soup)
-                if li:
-                    updates["linkedin_company_page"] = li
-            if "scraped_rooftop_count" not in updates:
-                rc = extract_rooftop_count(soup)
-                if rc:
-                    updates["scraped_rooftop_count"] = rc
+    # ── Step 2: scrape only if a scrapeable field is still blank (and we have a site)
+    missing_scrape = {f for f in SCRAPE_FIELDS if _blank(props, f)}
+    if missing_scrape and website:
+        # Walk pages in priority order; stop at first complete address
+        for path in PAGE_ORDER:
+            url = website + path
+            soup = free_scrape(url)
+            if soup is None:
+                continue
 
-        if updates.get("address"):
-            continue  # already have it, but keep crawling pages for logo if we got here without one
+            # Always grab logo, LinkedIn, and rooftop count from homepage
+            if path == "":
+                if not updates.get("hs_logo_url"):
+                    logo = extract_logo(soup, website)
+                    if logo:
+                        updates["hs_logo_url"] = logo
+                if not updates.get("linkedin_company_page"):
+                    li = extract_linkedin_url(soup)
+                    if li:
+                        updates["linkedin_company_page"] = li
+                if "scraped_rooftop_count" not in updates:
+                    rc = extract_rooftop_count(soup)
+                    if rc:
+                        updates["scraped_rooftop_count"] = rc
 
-        cand, technique = best_address_on_page(soup)
-        if cand and cand.get("address"):
-            updates.update({
-                "address":          cand["address"],
-                "city":             cand["city"],
-                "state":            cand["state"],
-                "country":          cand.get("country") or "US",
-                "zip":              cand["zip"],
-            })
-            if cand.get("boardline_number"):
-                updates["boardline_number"] = cand["boardline_number"]
-            found_on_page = path or "/"
-            found_via = technique
-            log.info(f"  Address via {technique} on {path or '/'}")
-            # Don't break — keep walking to ensure we get logo from homepage if first hit was elsewhere
-            if updates.get("hs_logo_url"):
-                break
+            if updates.get("address"):
+                continue  # already have it, but keep crawling pages for logo if needed
 
-    # If still no address, try Firecrawl map+extract on the homepage
-    if not updates.get("address"):
-        fc_data, source_url = firecrawl_map_then_extract(website)
-        if fc_data.get("street_address"):
-            updates.update({
-                "address": fc_data.get("street_address", ""),
-                "city":    fc_data.get("city", ""),
-                "state":   fc_data.get("state", ""),
-                "country": fc_data.get("country") or "US",
-                "zip":     fc_data.get("zip", ""),
-            })
-            found_on_page = source_url
-            found_via = "firecrawl"
-            log.info(f"  Address via firecrawl on {source_url}")
-        if fc_data.get("phone") and not updates.get("boardline_number"):
-            updates["boardline_number"] = fc_data["phone"]
+            cand, technique = best_address_on_page(soup)
+            if cand and cand.get("address"):
+                updates.update({
+                    "address":          cand["address"],
+                    "city":             cand["city"],
+                    "state":            cand["state"],
+                    "country":          cand.get("country") or "US",
+                    "zip":              cand["zip"],
+                })
+                if cand.get("boardline_number"):
+                    phone_val = phone_val or cand["boardline_number"]
+                found_on_page = path or "/"
+                found_via = technique
+                log.info(f"  Address via {technique} on {path or '/'}")
+                if updates.get("hs_logo_url"):
+                    break
+
+        # ── Firecrawl fallback: only when we still lack a street address
+        if "address" in missing_scrape and not updates.get("address"):
+            fc_data, source_url = firecrawl_map_then_extract(website)
+            if fc_data.get("street_address"):
+                updates.update({
+                    "address": fc_data.get("street_address", ""),
+                    "city":    fc_data.get("city", ""),
+                    "state":   fc_data.get("state", ""),
+                    "country": fc_data.get("country") or "US",
+                    "zip":     fc_data.get("zip", ""),
+                })
+                found_on_page = source_url
+                found_via = "firecrawl"
+                log.info(f"  Address via firecrawl on {source_url}")
+            if fc_data.get("phone"):
+                phone_val = phone_val or fc_data["phone"]
+
+        # ── Apify Google Places fallback: when address OR phone still missing
+        need_addr  = "address" in missing_scrape and not updates.get("address")
+        need_phone = "phone" in missing and not phone_val
+        if need_addr or need_phone:
+            name = props.get("name") or ""
+            pl = apify_places_lookup(name, website,
+                                     updates.get("city") or props.get("city"),
+                                     updates.get("state") or props.get("state"))
+            if pl:
+                if need_addr and pl.get("address"):
+                    updates.update({
+                        "address": pl.get("address", ""),
+                        "city":    pl.get("city", ""),
+                        "state":   pl.get("state", ""),
+                        "country": pl.get("country") or "US",
+                        "zip":     pl.get("zip", ""),
+                    })
+                    found_on_page = found_on_page or "google_places"
+                    found_via = found_via or "apify_places"
+                    log.info("  Address via apify_places")
+                if pl.get("phone"):
+                    phone_val = phone_val or pl["phone"]
+
+    # ── Step 3: re-derive enums from any newly scraped state/country
+    _apply_derived(updates,
+                   props,
+                   updates.get("state") or props.get("state"),
+                   updates.get("country") or props.get("country"))
+
+    # ── Phone: write the formatted string to `phone` (HubSpot string field) and keep
+    # the legacy numeric `boardline_number`. Write-back casts boardline_number to int.
+    if phone_val:
+        updates["phone"] = phone_val
+        updates["boardline_number"] = phone_val
 
     # Tag metadata for Supabase (stripped before HubSpot write via SUPABASE_ONLY_FIELDS)
     if found_on_page:
@@ -608,15 +851,18 @@ def enrich_company(company) -> dict | None:
             stats.page_hits[found_on_page] += 1
             stats.extractor_hits[found_via] += 1
 
-    # Track per-field hit rate
+    # Track per-field hit rate (the 7 dashboard fields + bonus media fields)
     with _lock:
-        for f in ["address", "city", "state", "country", "zip", "hs_logo_url", "boardline_number"]:
+        for f in ["address", "city", "zip", "phone",
+                  "state_drop_down", "country_dropdown", "coast",
+                  "hs_logo_url"]:
             if updates.get(f):
                 stats.field_hits[f] += 1
 
-    # Only keep address fields that were actually missing — never overwrite existing values
+    # Fill-only guard: drop any target/address field that was NOT blank — never overwrite.
+    # (boardline_number, hs_logo_url, linkedin_company_page intentionally ungated.)
     for f in list(updates.keys()):
-        if f in ADDRESS_FIELDS and f not in missing:
+        if f in (TARGET_FIELDS | ADDRESS_FIELDS) and not _blank(props, f):
             del updates[f]
 
     # Strip empty strings
@@ -665,6 +911,10 @@ def upsert_to_supabase(company_id: str, domain: str, dealership_type: str, updat
         "country":               updates.get("country"),
         "zip":                   updates.get("zip"),
         "boardline_number":      str(updates.get("boardline_number") or ""),
+        "phone":                 updates.get("phone"),
+        "state_drop_down":       updates.get("state_drop_down"),
+        "country_dropdown":      updates.get("country_dropdown"),
+        "coast":                 updates.get("coast"),
         "hs_logo_url":           updates.get("hs_logo_url"),
         "linkedin_company_page": updates.get("linkedin_company_page"),
         "scraped_rooftop_count": updates.get("scraped_rooftop_count"),
@@ -695,13 +945,15 @@ def print_summary(filter_label: str, total_in_scope: int | None, done_count: int
         f"Skipped (done):      {done_count}",
         f"Errors:              {stats.errors}",
         "",
-        "Per-field hit rate:",
+        "Per-field write rate (of processed):",
         f"  address:           {pct('address')}",
         f"  city:              {pct('city')}",
-        f"  state:             {pct('state')}",
         f"  zip:               {pct('zip')}",
+        f"  phone:             {pct('phone')}",
+        f"  state_drop_down:   {pct('state_drop_down')}",
+        f"  country_dropdown:  {pct('country_dropdown')}",
+        f"  coast:             {pct('coast')}",
         f"  hs_logo_url:       {pct('hs_logo_url')}",
-        f"  boardline_number:  {pct('boardline_number')}",
         "",
         "Address found on:",
     ]
@@ -714,9 +966,43 @@ def print_summary(filter_label: str, total_in_scope: int | None, done_count: int
     lines.append("")
     lines.append(f"Firecrawl credits used: {stats.fc_map_credits + stats.fc_extract_credits}  "
                  f"(map: {stats.fc_map_credits}, extract: {stats.fc_extract_credits})")
+    lines.append(f"Apify Places runs: {stats.apify_calls}  (domain-matched hits: {stats.apify_hits})")
     lines.append("═══════════════════════════")
     print("\n".join(lines))
     log.info("Summary printed above")
+
+# ── FILL-RATE REPORT (leadership before/after) ────────────────────────────────
+REPORT_FIELDS = ["address", "city", "zip", "phone",
+                 "state_drop_down", "country_dropdown", "coast"]
+
+def _report_filter_group(field: str | None = None) -> FilterGroup:
+    """Base in-scope universe (both dealership types), optionally AND a field-present check."""
+    filters = [
+        Filter(property_name="website_status",     operator="EQ", value="Relevant"),
+        Filter(property_name="domain",             operator="HAS_PROPERTY"),
+        Filter(property_name="type_of_dealership", operator="IN",
+               values=["Independent", "Franchise"]),
+    ]
+    if field:
+        filters.append(Filter(property_name=field, operator="HAS_PROPERTY"))
+    return FilterGroup(filters=filters)
+
+def _count_search(group: FilterGroup) -> int:
+    req = PublicObjectSearchRequest(filter_groups=[group], properties=["domain"], limit=1)
+    return hs_client.crm.companies.search_api.do_search(
+        public_object_search_request=req).total
+
+def report_fill_rates():
+    """Print per-field fill rate over the in-scope universe — the leadership deliverable."""
+    total = _count_search(_report_filter_group())
+    denom = total or 1
+    print(f"\n═══ Fill-rate report — in-scope universe: {total} companies ═══")
+    print(f"{'field':<20}{'filled':>10}{'fill %':>10}")
+    for field in REPORT_FIELDS:
+        filled = _count_search(_report_filter_group(field))
+        print(f"{field:<20}{filled:>10}{(filled / denom) * 100:>9.2f}%")
+        time.sleep(0.2)  # gentle on the Search API
+    print("══════════════════════════════════════════════════════")
 
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 def main():
@@ -725,11 +1011,18 @@ def main():
                         help="Filter by type_of_dealership")
     parser.add_argument("--count-only", action="store_true",
                         help="Just report how many companies match the filter, then exit")
+    parser.add_argument("--report", action="store_true",
+                        help="Print per-field fill rates over the in-scope universe, then exit")
     parser.add_argument("--limit", type=int, default=None,
                         help="Max companies to process (smoke testing)")
     parser.add_argument("--ids", nargs="+", default=None,
                         help="Specific company IDs to process (overrides --dealership)")
     args = parser.parse_args()
+
+    # ── Report mode (no dealership/ids required)
+    if args.report:
+        report_fill_rates()
+        return
 
     if not args.dealership and not args.ids:
         parser.error("Must provide either --dealership or --ids")
@@ -777,8 +1070,8 @@ def main():
             updates = enrich_company(company)
             with _lock:
                 stats.processed += 1
-            if updates is None and not missing_address_fields(company.properties):
-                log.info(f"  {cid} — all fields complete, skipped")
+            if updates is None and not missing_target_fields(company.properties):
+                log.info(f"  {cid} — all target fields complete, skipped")
             elif updates:
                 # 1. Supabase — full record including metadata + supabase-only fields
                 upsert_to_supabase(cid, website, dealership_type, updates)

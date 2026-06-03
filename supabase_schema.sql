@@ -39,6 +39,13 @@ create table if not exists company_enrichments (
 -- Disable RLS so the anon key can write without authentication policies.
 alter table company_enrichments disable row level security;
 
+-- ── 2026-06-03: expanded to the 7 leadership-tracked dashboard fields.
+-- Additive + idempotent — safe to re-run on the existing table.
+alter table company_enrichments add column if not exists phone            text;
+alter table company_enrichments add column if not exists state_drop_down  text;  -- full state name / Ontario
+alter table company_enrichments add column if not exists country_dropdown text;  -- full country name
+alter table company_enrichments add column if not exists coast            text;  -- East | West | Central
+
 -- Useful indexes for querying
 create index if not exists idx_ce_domain          on company_enrichments(domain);
 create index if not exists idx_ce_dealership_type on company_enrichments(dealership_type);

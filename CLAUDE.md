@@ -29,48 +29,65 @@ Remaining ~93k records excluded (no domain, or website_status ≠ Relevant) — 
 
 ## Fields Being Enriched
 
+### 7 leadership-tracked dashboard fields (the `TARGET_FIELDS` — these drive fill-rate reporting)
+
+| Field | HubSpot Property | Type | How it's filled |
+|---|---|---|---|
+| Street address | `address` | string | scraped |
+| City | `city` | string | scraped |
+| ZIP | `zip` | string | scraped |
+| Phone | `phone` | string | scraped (also written digits-only to `boardline_number`) |
+| State | `state_drop_down` | **enumeration** (50 US states + Ontario) | **derived** from `state` via `to_state_dropdown()` |
+| Country | `country_dropdown` | **enumeration** (~80 full country names) | **derived** from `country` via `to_country_dropdown()` |
+| Coast | `coast` | **enumeration** (East/West/Central) | **derived** from `state` via `to_coast()` (US only) |
+
+The three enum/derived fields are filled **first from data HubSpot already has** (no network), then re-derived from any newly scraped `state`/`country`. Enum helpers return `None` on no-match so an invalid option is never written (HubSpot 400s the whole update otherwise). DC and non-Ontario Canadian provinces have no `state_drop_down` option → left blank; `coast` is US-only (blank for Ontario/non-US).
+
+### Bonus / legacy fields (still written when found, NOT in the dashboard target set)
+
 | Field | HubSpot Property | Supabase Column | Notes |
 |---|---|---|---|
-| Street address | `address` | `address` | |
-| City | `city` | `city` | |
-| State | `state` | `state` | 2-letter US abbreviation |
-| Country | `country` | `country` | Defaults to "US" |
-| ZIP | `zip` | `zip` | |
+| State (free-text) | `state` | `state` | 2-letter US abbreviation; source for the dropdown/coast derivation |
+| Country (free-text) | `country` | `country` | Defaults to "US"; source for `country_dropdown` |
+| Phone (numeric) | `boardline_number` | `boardline_number` | Digits only — HubSpot type is number |
 | Logo | `hs_logo_url` | `hs_logo_url` | og:image → twitter:image → favicon |
-| Phone | `boardline_number` | `boardline_number` | Digits only — HubSpot type is number |
 | LinkedIn | `linkedin_company_page` | `linkedin_company_page` | Footer social link |
 | Rooftop count | ~~`potential_rooftops`~~ (read-only) | `scraped_rooftop_count` | Count of LocalBusiness schema.org entries |
 
 `potential_rooftops` is a **calculated read-only property** in this HubSpot portal — never attempt to write it. Scraped rooftop count goes to Supabase only.
+
+**State→Coast mapping** is time-zone-based by majority zone (`STATE_TO_COAST` in `enrich_companies.py`): West = Pacific/Mountain/AK/HI, Central = Central TZ, East = Eastern TZ. This is a business choice — adjust the three lists if leadership defines coasts differently.
 
 ---
 
 ## Data Flow
 
 ```
-Website scrape
+Per company (skip entirely if all 7 TARGET_FIELDS already filled):
     │
-    ├─ free scrape (httpx + BeautifulSoup) — homepage only
-    │       ├─ schema_org extractor     (score 100)
-    │       ├─ microdata extractor      (score  90)
-    │       ├─ footer_regex extractor   (score  80)
-    │       └─ page_regex extractor     (score  50)
+    ├─ Step 1: derive enums from EXISTING props ($0, no network)
+    │       state → state_drop_down, state → coast, country → country_dropdown
     │
-    └─ Firecrawl fallback (if free scrape finds no address)
-            ├─ /map  → discover all URLs, score by keyword (1 credit)
-            └─ /extract → LLM extract from best URL (1 credit)
-
-Results written to:
-    ├─ Supabase: company_enrichments  (full record + metadata)
-    └─ HubSpot:  company record       (writeable fields only)
+    ├─ Step 2: scrape ONLY if a SCRAPE_FIELD (address/city/state/zip/phone) is blank
+    │   ├─ free scrape (httpx + BeautifulSoup) — homepage only
+    │   │       schema_org(100) · microdata(90) · footer_regex(80) · page_regex(50)
+    │   ├─ Firecrawl fallback (if no street address)
+    │   │       /map → score URLs (1 credit) + /extract LLM (1 credit)
+    │   └─ Apify Google Places fallback (if address OR phone still missing)
+    │           Google Maps Scraper, top result, DOMAIN-MATCH guarded
+    │
+    ├─ Step 3: re-derive enums from any newly scraped state/country
+    │
+    └─ write → Supabase company_enrichments (full record) + HubSpot (writable fields)
 ```
 
-**Fill-only, never overwrite** (verified in code 2026-06-03). The pipeline is now a gap-filler, not a refresher:
-- A company is **skipped entirely** if all of `address, city, state, country, zip` are already populated (`missing_address_fields()` returns empty → `enrich_company` returns `None`).
-- Before writing, any address field that was *not* in the missing set is **deleted from the updates dict** (lines ~616–619), so existing HubSpot address values are never clobbered.
-- Non-address fields (`hs_logo_url`, `linkedin_company_page`, `boardline_number`, `scraped_rooftop_count`) are still written whenever found — they are not gated by the missing-fields check.
+**Fill-only, never overwrite.** The pipeline is a gap-filler, not a refresher:
+- A company is **skipped entirely** if all 7 `TARGET_FIELDS` are populated (`missing_target_fields()` empty → `enrich_company` returns `None`).
+- Scraping only fires when a `SCRAPE_FIELD` is blank; a company missing only a derivable enum (e.g. blank `coast` but state present) is filled with **zero network calls**.
+- Final guard deletes any field in `TARGET_FIELDS ∪ ADDRESS_FIELDS` that was *not* blank, so existing values are never clobbered.
+- `boardline_number`, `hs_logo_url`, `linkedin_company_page`, `scraped_rooftop_count` are intentionally **ungated** — written whenever found.
 
-> ⚠️ This reverses the earlier "always overwrite, data is stale" design. The module docstring (line ~15) still says "Always overwrite existing HubSpot values" — that comment is stale; the runtime behavior is fill-only.
+> ⚠️ This reverses the earlier "always overwrite, data is stale" design. The module docstring (`enrich_companies.py:15-16`) and runtime behavior now both describe fill-only — they are in sync as of the "Sync enrichment pipeline: fill-only docs" commit.
 
 ---
 
@@ -113,6 +130,14 @@ Only fires when all free extractors return nothing.
 **~2 credits per fallback.** ~40% of companies need it. Projected total: ~41k of 150k credit budget.
 
 Firecrawl concurrency is rate-limited via `_fc_semaphore = threading.Semaphore(2)` — prevents burst past the 6 req/min free plan limit.
+
+### Apify Google Places Fallback (final tier)
+Fires after Firecrawl when **address OR phone is still missing**. Uses the `apify-client` SDK (NOT Claude's MCP connector — the script runs standalone) to call the Google Maps Scraper actor (`compass/crawler-google-places`), searching by `"{company name} {city/state hint}"` and taking the top place.
+
+- **Domain-match guard** (`apify_places_lookup`): the place is accepted only if its returned website host equals the company's domain — otherwise discarded. Better blank than wrong business.
+- Lazy client (`_get_apify`): if `APIFY_TOKEN` is unset or `apify-client` isn't installed, the fallback silently no-ops, so free+Firecrawl and `--report` still run.
+- Rate-limited via `_apify_semaphore = threading.Semaphore(2)`. Usage tracked in `stats.apify_calls` / `stats.apify_hits`.
+- **Cost is uncalibrated** — measure CU cost on ~5 samples before a full run.
 
 ### Calibration Results (n=50 Independent companies)
 
@@ -208,6 +233,7 @@ Failed companies (no address found even via Firecrawl) logged to `failed.jsonl`:
 - `FC_API_KEY` — Firecrawl API key (150k credit budget)
 - `SUPABASE_URL` — Supabase project URL
 - `SUPABASE_KEY` — Supabase publishable/anon key
+- `APIFY_TOKEN` — Apify API token (Google Places fallback). Optional — pipeline runs without it; the Places tier just no-ops.
 - `OPENAI_API_KEY` — available if needed (not currently used)
 
 ---
@@ -246,6 +272,9 @@ pip install -r requirements.txt
 # ── Count companies in scope (1 cheap API call, no processing)
 python3 enrich_companies.py --dealership independent --count-only
 python3 enrich_companies.py --dealership franchise --count-only
+
+# ── Fill-rate report over the whole in-scope universe (leadership before/after)
+python3 enrich_companies.py --report
 
 # ── Test runs
 python3 enrich_companies.py --dealership independent --limit 20   # smoke test

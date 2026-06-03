@@ -105,3 +105,4 @@
 {"company_id": "80321317594", "domain": "https://mitchellauto.com", "found_on_page": "/", "extractor": "footer_regex", "address": "1640 East Park Ave."}
 {"company_id": "80281722580", "domain": "https://watermarkautogroup.com", "found_on_page": "/", "extractor": "page_regex", "address": "2611 Blue Heron Drive"}
 {"company_id": "80281722587", "domain": "https://monmotors.com", "found_on_page": "/", "extractor": "schema_org", "address": "Mon House,"}
+{"company_id": "80279913188", "domain": "https://bwalkauto.com", "found_on_page": "/", "extractor": "page_regex", "address": "1 Bair Island Road"}
