@@ -9,21 +9,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Goal
 Enrich HubSpot company records (auto dealerships) by scraping their websites and writing structured data back to HubSpot and Supabase.
 
-## Scope (verified 2026-05-28)
-Starting from 168k raw HubSpot companies, filtered down to:
+## Scope (EXPANDED 2026-06-04 — all domain-known companies)
 
-| Segment | Count | Filter |
-|---|---|---|
-| Independent | 51,345 | website_status=Relevant AND domain known AND type=Independent |
-| Franchise | 23,474 | website_status=Relevant AND domain known AND type=Franchise |
-| **Total in scope** | **74,819** | |
+The universe is now **every company with a known domain (~147,253)**, not just the Relevant dealership subset. Two scopes drive a **phased** run:
 
-Remaining ~93k records excluded (no domain, or website_status ≠ Relevant) — nothing to scrape.
+| Scope (`--scope`) | Filter | Count | Used for |
+|---|---|---|---|
+| `all-domains` | domain known | **147,253** | **FREE pass** (derive + free scrape, $0) |
+| `relevant` | website_status=Relevant AND domain known | 74,798 | **PAID pass** (Firecrawl/Apify) |
+| `dealership` (`--dealership`) | Relevant AND domain AND type=X | 51k / 23k | targeted legacy runs |
 
-## Progress (as of 2026-05-28)
-- **50 Independent companies** processed and stored (HubSpot + Supabase)
-- Full Independent run: **not yet started** (51,295 remaining)
-- Franchise run: **not yet started**
+**Why `relevant` gates paid spend:** `type_of_dealership` is set on *all* 147k (an import default → useless as a quality filter). `website_status=Relevant` is the true quality gate — calibration showed **~80% Apify domain-match yield on Relevant vs ~25%** on the non-Relevant tail (which is full of junk like `jfvnvjn.com`). So the free pass runs on all 147k; paid fallbacks only fire on the ~33k Relevant records still missing address/phone.
+
+> ⚠️ **HubSpot Search API caps `after`-cursor paging at 10,000.** `fetch_companies()` uses **id-seek pagination** (sort by `hs_object_id` ASC, then `hs_object_id GT <last_id>` per window) to fetch the full 147k. Counts/`--report` use `resp.total` (accurate above 10k) so they need no id-seek.
+
+## Baseline fill (all-domains, 147,253, 2026-06-04)
+`country_dropdown` 85.1% · `city` 63.5% · `state_drop_down` 56.2% · `coast` 56.0% · `phone` 52.9% · `zip` 49.6% · `address` **39.5%**. Address is the biggest gap (~89k blank; ~33k of those are Relevant).
+
+## Progress
+- Phase 1 (200 Relevant companies) processed; `progress.json` archived to `progress_phase1.json` so the full run re-evaluates everything (fill-only makes re-touch safe).
+- Phase 2 full run: **not yet launched** (pending user go-ahead after cost calibration).
 
 ---
 
@@ -129,15 +134,22 @@ Only fires when all free extractors return nothing.
 
 **~2 credits per fallback.** ~40% of companies need it. Projected total: ~41k of 150k credit budget.
 
-Firecrawl concurrency is rate-limited via `_fc_semaphore = threading.Semaphore(2)` — prevents burst past the 6 req/min free plan limit.
+Firecrawl concurrency is rate-limited via `_fc_semaphore = threading.Semaphore(2)`. Firecrawl is now the **residual** tier — it only fires for addresses Apify couldn't resolve (see ordering below).
 
-### Apify Google Places Fallback (final tier)
-Fires after Firecrawl when **address OR phone is still missing**. Uses the `apify-client` SDK (NOT Claude's MCP connector — the script runs standalone) to call the Google Maps Scraper actor (`compass/crawler-google-places`), searching by `"{company name} {city/state hint}"` and taking the top place.
+### Apify Google Places (PRIMARY paid tier — Apify-first)
+Calibration verified **~$0.004/place** (pay-per-event) and ~80% domain-match yield on Relevant dealers. Apify runs **before** Firecrawl (cheaper + faster). Two paths:
 
-- **Domain-match guard** (`apify_places_lookup`): the place is accepted only if its returned website host equals the company's domain — otherwise discarded. Better blank than wrong business.
-- Lazy client (`_get_apify`): if `APIFY_TOKEN` is unset or `apify-client` isn't installed, the fallback silently no-ops, so free+Firecrawl and `--report` still run.
-- Rate-limited via `_apify_semaphore = threading.Semaphore(2)`. Usage tracked in `stats.apify_calls` / `stats.apify_hits`.
-- **Cost is uncalibrated** — measure CU cost on ~5 samples before a full run.
+- **Bulk: `prefetch_apify()`** — before the worker pool, collects every company missing address/phone, runs the actor in chunks of `APIFY_BATCH_SIZE` (500 search strings/run — amortizes the ~20s cold-start), maps results back by the echoed `searchString`, applies the domain-match guard, and caches `{company_id: fields|None}` in `_APIFY_CACHE`. Workers then do a cache lookup (no per-company actor run).
+- **Single: `apify_places_lookup()`** — one run/company, used only for calibration / `--ids`.
+- **Domain-match guard** (`_accept_place`): accept only if the place's website host == the company domain. Better blank than wrong business. You pay per scraped place even on reject — factored into cost.
+- **Run accessor:** `apify-client` 2.x returns a typed `Run` object → use `run.default_dataset_id` (NOT `run["defaultDatasetId"]`).
+- Lazy client (`_get_apify`): no `APIFY_TOKEN`/lib → silently no-ops, so free pass + `--report` still run.
+
+### Phases, caps, and validation
+- **`--phase free`** disables both paid tiers (`ENABLE_FIRECRAWL`/`ENABLE_APIFY=False`); **`paid`/`all`** enable them.
+- **`--max-fc-credits` / `--max-apify-calls`** are checked via `_fc_budget_left()` / `_apify_budget_left()`. ⚠️ **Soft caps under concurrency** — in-flight calls can overshoot by ~2×workers; bounded and negligible against large caps.
+- **Balanced validation** before write: `valid_zip` (5 / 5-4 digits), `valid_phone` (10 digits, strips leading 1), `clean_city` (rejects artifacts like "location/hours/menu", multi-line, digit-bearing, >40 chars). Enum helpers return `None` on no-match.
+- **International country inference** (`_infer_country`): never blindly defaults `US`. Uses an explicit normalizable country, else infers from state (US state→US, Ontario→Canada), else blank — so UK/AU dealers aren't mislabeled. `COUNTRY_NORMALIZE` now covers ISO codes (GB, AU, …) and respects HubSpot's quirky option values (`Phillipines`, `Romanian`, `Portuguese`; Cyprus/Malaysia deliberately omitted).
 
 ### Calibration Results (n=50 Independent companies)
 
@@ -273,16 +285,26 @@ pip install -r requirements.txt
 python3 enrich_companies.py --dealership independent --count-only
 python3 enrich_companies.py --dealership franchise --count-only
 
-# ── Fill-rate report over the whole in-scope universe (leadership before/after)
-python3 enrich_companies.py --report
+# ── Fill-rate report (leadership before/after)
+python3 enrich_companies.py --report --report-scope all-domains   # full 147k universe
+python3 enrich_companies.py --report                              # Relevant dealership subset
 
 # ── Test runs
-python3 enrich_companies.py --dealership independent --limit 20   # smoke test
-python3 enrich_companies.py --dealership independent --limit 100  # calibration
+python3 enrich_companies.py --scope all-domains --phase free --limit 20            # free smoke
+python3 enrich_companies.py --scope relevant --phase paid --limit 30 \
+        --max-fc-credits 4 --max-apify-calls 12                                    # paid smoke (capped)
 
-# ── Full production runs (background)
+# ── PHASE 2 full run (background, two phases)
+# Pass 1 — FREE: derive enums/coast + free-scrape across ALL 147k ($0). Raise workers.
+nohup python3 enrich_companies.py --scope all-domains --phase free --workers 12 \
+        > run_phase1_free.log 2>&1 &
+# Pass 2 — PAID: Apify-first (batched prefetch) + Firecrawl residual on Relevant only.
+# Set caps from the calibrated cost estimate before launching.
+nohup python3 enrich_companies.py --scope relevant --phase paid \
+        --max-fc-credits 100000 --max-apify-calls 35000 > run_phase2_paid.log 2>&1 &
+
+# ── Legacy targeted runs (still work)
 nohup python3 enrich_companies.py --dealership independent > run_independent_full.log 2>&1 &
-nohup python3 enrich_companies.py --dealership franchise   > run_franchise_full.log   2>&1 &
 
 # ── Specific record IDs (debugging)
 python3 enrich_companies.py --ids 80283533035 80283544275

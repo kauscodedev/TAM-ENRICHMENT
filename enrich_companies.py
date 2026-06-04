@@ -53,6 +53,29 @@ SUPABASE_KEY      = os.environ["SUPABASE_KEY"]
 APIFY_TOKEN       = os.environ.get("APIFY_TOKEN", "")
 APIFY_PLACES_ACTOR = "compass/crawler-google-places"  # Google Maps Scraper
 BATCH_SIZE        = 100
+
+# ── RUNTIME TIERS (set by main() from CLI; gate the paid fallbacks) ─────────────
+# Phase 1 "free" run disables both paid tiers; Phase 2 "paid" enables them with caps.
+ENABLE_FIRECRAWL  = True       # fire Firecrawl /map+/extract fallback
+ENABLE_APIFY      = True       # fire Apify Google Places fallback
+MAX_FC_CREDITS    = None       # stop Firecrawl once this many credits are spent (None = unlimited)
+MAX_APIFY_CALLS   = None       # stop Apify once this many lookups are made (None = unlimited)
+
+def _fc_budget_left() -> bool:
+    """True if Firecrawl is enabled and under its credit cap."""
+    if not ENABLE_FIRECRAWL:
+        return False
+    if MAX_FC_CREDITS is None:
+        return True
+    return (stats.fc_map_credits + stats.fc_extract_credits) < MAX_FC_CREDITS
+
+def _apify_budget_left() -> bool:
+    """True if Apify is enabled and under its call cap."""
+    if not ENABLE_APIFY:
+        return False
+    if MAX_APIFY_CALLS is None:
+        return True
+    return stats.apify_calls < MAX_APIFY_CALLS
 MAX_FREE_TIMEOUT  = 10
 MAX_WORKERS       = 5
 LOG_FILE          = "enrichment.log"
@@ -144,12 +167,80 @@ for _abbr in ["ME", "NH", "VT", "MA", "RI", "CT", "NY", "NJ", "PA", "DE", "MD",
               "DC", "VA", "WV", "NC", "SC", "GA", "FL", "MI", "IN", "KY", "OH"]:
     STATE_TO_COAST[_abbr] = "East"
 
-# country_dropdown normalization — common scraped/free-text forms -> exact option.
+# country_dropdown normalization — maps scraped/free-text forms AND ISO codes (Apify
+# returns countryCode like "GB"/"AU") to the EXACT country_dropdown option string.
+# NOTE on HubSpot's quirky option values (must match exactly or HubSpot 400s):
+#   Philippines' option value is the misspelled "Phillipines"; Romania → "Romanian";
+#   Portugal → "Portuguese". The Cyprus/Malaysia option is mislabeled in the portal
+#   (value "Cyprus" shows as "Malaysia") so we deliberately OMIT both — better blank
+#   than a wrong label.
 COUNTRY_NORMALIZE = {
+    # United States
     "us": "United States", "usa": "United States", "u.s.": "United States",
     "u.s.a.": "United States", "united states": "United States",
     "united states of america": "United States", "america": "United States",
+    # Canada
     "ca": "Canada", "can": "Canada", "canada": "Canada",
+    # United Kingdom
+    "gb": "United Kingdom", "uk": "United Kingdom", "gbr": "United Kingdom",
+    "united kingdom": "United Kingdom", "great britain": "United Kingdom",
+    "england": "United Kingdom", "scotland": "United Kingdom", "wales": "United Kingdom",
+    # Oceania
+    "au": "Australia", "aus": "Australia", "australia": "Australia",
+    "nz": "New Zealand", "nzl": "New Zealand", "new zealand": "New Zealand",
+    "fj": "Fiji", "fiji": "Fiji",
+    # Middle East
+    "ae": "United Arab Emirates", "uae": "United Arab Emirates",
+    "united arab emirates": "United Arab Emirates",
+    "qa": "Qatar", "qatar": "Qatar", "kw": "Kuwait", "kuwait": "Kuwait",
+    "sa": "Saudi Arabia", "saudi arabia": "Saudi Arabia",
+    "jo": "Jordan", "jordan": "Jordan", "om": "Oman", "oman": "Oman",
+    "lb": "Lebanon", "lebanon": "Lebanon", "il": "Israel", "israel": "Israel",
+    "ps": "Palestine", "palestine": "Palestine",
+    # Asia
+    "in": "India", "ind": "India", "india": "India",
+    "cn": "China", "china": "China", "jp": "Japan", "japan": "Japan",
+    "sg": "Singapore", "singapore": "Singapore", "th": "Thailand", "thailand": "Thailand",
+    "id": "Indonesia", "indonesia": "Indonesia",
+    "ph": "Phillipines", "philippines": "Phillipines",  # option value is misspelled
+    "lk": "Sri Lanka", "sri lanka": "Sri Lanka",
+    "bd": "Bangladesh", "bangladesh": "Bangladesh", "np": "Nepal", "nepal": "Nepal",
+    "kz": "Kazakhstan", "kazakhstan": "Kazakhstan", "am": "Armenia", "armenia": "Armenia",
+    # Europe
+    "nl": "Netherlands", "netherlands": "Netherlands",
+    "se": "Sweden", "sweden": "Sweden", "fi": "Finland", "finland": "Finland",
+    "be": "Belgium", "belgium": "Belgium", "lu": "Luxembourg", "luxembourg": "Luxembourg",
+    "ch": "Switzerland", "switzerland": "Switzerland",
+    "sk": "Slovakia", "slovakia": "Slovakia", "no": "Norway", "norway": "Norway",
+    "hu": "Hungary", "hungary": "Hungary", "de": "Germany", "ger": "Germany",
+    "germany": "Germany", "cz": "Czech Republic", "czech republic": "Czech Republic",
+    "es": "Spain", "spain": "Spain", "ie": "Ireland", "ireland": "Ireland",
+    "dk": "Denmark", "denmark": "Denmark",
+    "ro": "Romanian", "romania": "Romanian",        # option value is misspelled
+    "pt": "Portuguese", "portugal": "Portuguese",    # option value is misspelled
+    "fr": "France", "france": "France", "it": "Italy", "italy": "Italy",
+    "pl": "Poland", "poland": "Poland", "ru": "Russia", "russia": "Russia",
+    "gr": "Greece", "greece": "Greece", "bg": "Bulgaria", "bulgaria": "Bulgaria",
+    "si": "Slovenia", "slovenia": "Slovenia", "hr": "Croatia", "croatia": "Croatia",
+    "is": "Iceland", "iceland": "Iceland", "ee": "Estonia", "estonia": "Estonia",
+    "at": "Austria", "austria": "Austria",
+    "mk": "North Macedonia", "north macedonia": "North Macedonia",
+    "xk": "Kosovo", "kosovo": "Kosovo",
+    "lt": "lithuania", "lithuania": "lithuania",     # option value is lowercase
+    "ba": "bosnia and herzegovina", "bosnia and herzegovina": "bosnia and herzegovina",
+    # Africa
+    "za": "South Africa", "south africa": "South Africa",
+    "zw": "Zimbabwe", "zimbabwe": "Zimbabwe", "eg": "Egypt", "egypt": "Egypt",
+    "mu": "Mauritius", "mauritius": "Mauritius", "ug": "Uganda", "uganda": "Uganda",
+    "mz": "Mozambique", "mozambique": "Mozambique", "gh": "Ghana", "ghana": "Ghana",
+    "tn": "Tunisia", "tunisia": "Tunisia", "ci": "Cote d'Ivoire", "cameroon": "Cameroon",
+    "cm": "Cameroon",
+    # Latin America / Caribbean
+    "mx": "Mexico", "mexico": "Mexico", "br": "Brazil", "brazil": "Brazil",
+    "cl": "Chile", "chile": "Chile", "ar": "Argentina", "argentina": "Argentina",
+    "pa": "Panama", "panama": "Panama", "pe": "Peru", "peru": "Peru",
+    "do": "Dominican Republic", "dominican republic": "Dominican Republic",
+    "cw": "Curacao", "curacao": "Curacao", "pr": "Puerto Rico", "puerto rico": "Puerto Rico",
 }
 
 def _state_to_abbrev(raw: str) -> str | None:
@@ -180,6 +271,36 @@ def to_country_dropdown(raw: str) -> str | None:
     """Map a raw country string to an exact country_dropdown option, else None."""
     return COUNTRY_NORMALIZE.get((raw or "").strip().lower())
 
+# ── BALANCED VALIDATION ─────────────────────────────────────────────────────────
+# Reject clearly-invalid scraped values (format failures, extraction artifacts) so we
+# never write junk like city="Locations Redwood City"; keep anything plausible.
+_ZIP_RE = re.compile(r"^\d{5}(?:-\d{4})?$")
+# Artifact words that signal a navigation/section label was scraped instead of a city.
+_CITY_ARTIFACTS = ("location", "hour", "menu", "direction", "schedule", "inventory",
+                    "contact", "about", "service", "appointment", "find us", "home")
+
+def valid_zip(z: str) -> str | None:
+    """Return the zip if it's a US 5 or 5-4 digit code, else None."""
+    z = (z or "").strip()
+    return z if _ZIP_RE.match(z) else None
+
+def valid_phone(p: str) -> str | None:
+    """Return the original phone string if it has 10 digits (or 11 leading-1), else None."""
+    digits = re.sub(r"\D", "", p or "")
+    if len(digits) == 11 and digits.startswith("1"):
+        digits = digits[1:]
+    return (p or "").strip() if len(digits) == 10 else None
+
+def clean_city(c: str) -> str | None:
+    """Return a plausible city name, else None (rejects artifacts, multi-line, digits, overly long)."""
+    c = re.sub(r"\s+", " ", (c or "").strip())
+    if not c or len(c) > 40 or any(ch.isdigit() for ch in c):
+        return None
+    low = c.lower()
+    if any(w in low for w in _CITY_ARTIFACTS):
+        return None
+    return c
+
 # ── LOGGING ───────────────────────────────────────────────────────────────────
 logging.basicConfig(
     level=logging.INFO,
@@ -187,8 +308,10 @@ logging.basicConfig(
     handlers=[logging.FileHandler(LOG_FILE), logging.StreamHandler()]
 )
 log = logging.getLogger(__name__)
-# Suppress noisy per-request logs from httpx
+# Suppress noisy per-request logs from httpx and the Apify actor-run streamer
 logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("apify_client").setLevel(logging.WARNING)
+logging.getLogger("apify").setLevel(logging.WARNING)
 
 # ── CLIENTS ───────────────────────────────────────────────────────────────────
 hs_client = hubspot.Client.create(access_token=HS_TOKEN)
@@ -288,49 +411,76 @@ def fetch_companies_by_ids(ids: list[str]):
     log.info(f"Fetched {len(resp.results)} companies by ID")
     return resp.results
 
-def _build_filter_group(dealership_type: str) -> FilterGroup:
+def _scope_filters(scope: str, dealership_type: str | None = None) -> list:
     """
-    dealership_type: "Independent" or "Franchise" (case must match HubSpot value).
+    Base filters defining the universe (no pagination filter).
+      scope="dealership"  → website_status=Relevant AND domain known AND type=dealership_type
+      scope="all-domains" → domain known only (the full ~147k universe; FREE pass)
+      scope="relevant"    → website_status=Relevant AND domain known (the PAID-pass quality
+                            gate; ~74.8k, ~80% Apify yield vs ~25% on the non-Relevant tail)
     """
-    return FilterGroup(filters=[
+    if scope == "all-domains":
+        return [Filter(property_name="domain", operator="HAS_PROPERTY")]
+    if scope == "relevant":
+        return [
+            Filter(property_name="website_status", operator="EQ", value="Relevant"),
+            Filter(property_name="domain",         operator="HAS_PROPERTY"),
+        ]
+    return [
         Filter(property_name="website_status",     operator="EQ", value="Relevant"),
         Filter(property_name="domain",             operator="HAS_PROPERTY"),
         Filter(property_name="type_of_dealership", operator="EQ", value=dealership_type),
-    ])
+    ]
 
-def count_filtered_companies(dealership_type: str) -> int:
-    """Return total count matching the filter (1 cheap search request)."""
+def count_companies(base_filters: list) -> int:
+    """
+    Total count matching the filters. `resp.total` reflects the TRUE total even above
+    10k, so counts (and the --report) need no id-seek — only full fetches do.
+    """
     req = PublicObjectSearchRequest(
-        filter_groups=[_build_filter_group(dealership_type)],
+        filter_groups=[FilterGroup(filters=base_filters)],
         properties=["domain"],
         limit=1,
     )
     resp = hs_client.crm.companies.search_api.do_search(public_object_search_request=req)
     return resp.total
 
-def fetch_filtered_companies(dealership_type: str, max_fetch: int | None = None):
-    """Paginate through Search API results matching the filter."""
+def fetch_companies(base_filters: list, max_fetch: int | None = None):
+    """
+    Fetch ALL records matching base_filters via **id-seek pagination**.
+
+    HubSpot's Search API caps `after`-cursor paging at 10,000 results. To exceed that
+    we sort by hs_object_id ASC and, each page, add `hs_object_id GT <last_id>` — every
+    request is a fresh window starting after the last id we saw, so there is no 10k cap.
+    """
     companies = []
-    after = None
+    last_id = "0"
+    sorts = [{"propertyName": "hs_object_id", "direction": "ASCENDING"}]
     while True:
+        filters = list(base_filters) + [
+            Filter(property_name="hs_object_id", operator="GT", value=last_id)
+        ]
         req = PublicObjectSearchRequest(
-            filter_groups=[_build_filter_group(dealership_type)],
+            filter_groups=[FilterGroup(filters=filters)],
             properties=PROPS_TO_FETCH,
             limit=BATCH_SIZE,
-            after=after,
+            sorts=sorts,
         )
         resp = hs_client.crm.companies.search_api.do_search(public_object_search_request=req)
-        companies.extend(resp.results)
+        results = resp.results
+        if not results:
+            break
+        companies.extend(results)
+        last_id = results[-1].id  # hs_object_id of the last record this page
 
         if max_fetch and len(companies) >= max_fetch:
             companies = companies[:max_fetch]
             break
-        if not resp.paging or not resp.paging.next:
-            break
-        after = resp.paging.next.after
+        if len(results) < BATCH_SIZE:
+            break  # final page
         time.sleep(0.2)
 
-    log.info(f"Fetched {len(companies)} {dealership_type} companies (total in scope: {resp.total})")
+    log.info(f"Fetched {len(companies)} companies via id-seek")
     return companies
 
 # ── FREE SCRAPER ──────────────────────────────────────────────────────────────
@@ -639,18 +789,45 @@ def _host(url: str) -> str:
     h = h.split("/")[0].split("?")[0]
     return h[4:] if h.startswith("www.") else h
 
+def _build_place_query(name: str, hint_city: str | None, hint_state: str | None) -> str:
+    """Build the Google Maps search string for a company."""
+    return " ".join(p for p in [name, hint_city, hint_state] if p).strip()
+
+def _place_to_fields(it: dict) -> dict:
+    """Map an Apify place item to our address field dict."""
+    return {
+        "address": _norm(it.get("street")),
+        "city":    _norm(it.get("city")),
+        "state":   _norm(it.get("state")),
+        "zip":     _norm(it.get("postalCode")),
+        "phone":   _norm(it.get("phone")),
+        "country": _norm(it.get("countryCode")) or "US",
+    }
+
+def _accept_place(company_host: str, place: dict) -> bool:
+    """
+    Domain-match guard — accept a returned place ONLY if its website host equals the
+    company's domain. This is the precision/recall lever: strict matching avoids writing
+    a different business's data (we pay per scraped place either way, so we optimize for
+    correctness, not recall). Returns True to accept.
+    """
+    place_host = _host(place.get("website") or "")
+    return bool(company_host and place_host and company_host == place_host)
+
+# ── Batched prefetch cache: company_id -> parsed place fields (or None if rejected) ──
+_APIFY_CACHE: dict[str, dict | None] = {}
+APIFY_BATCH_SIZE = 500  # search strings per actor run (amortizes ~20s cold-start)
+
 def apify_places_lookup(name: str, website: str,
                         hint_city: str | None, hint_state: str | None) -> dict | None:
     """
-    Last-resort structured lookup via the Apify Google Maps Scraper. Searches by company
-    name (+ city/state hint), takes the top place, and ONLY accepts it if the place's
-    website domain matches the company domain — better blank than wrong business.
-    Returns {address, city, state, zip, phone, country} or None.
+    Single-company Apify lookup (used for calibration / --ids). One actor run, top place,
+    domain-match guarded. For bulk runs use prefetch_apify() + the cache instead.
     """
     client = _get_apify()
     if client is None:
         return None
-    query = " ".join(p for p in [name, hint_city, hint_state] if p).strip()
+    query = _build_place_query(name, hint_city, hint_state)
     if not query:
         return None
 
@@ -664,31 +841,95 @@ def apify_places_lookup(name: str, website: str,
             })
             with _lock:
                 stats.apify_calls += 1
-            items = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+            ds_id = getattr(run, "default_dataset_id", None)
+            if ds_id is None and isinstance(run, dict):
+                ds_id = run.get("defaultDatasetId")
+            items = list(client.dataset(ds_id).iterate_items())
         except Exception as e:
             log.warning(f"Apify Places failed for '{query}': {e}")
             return None
 
     if not items:
         return None
-    it = items[0]
-
-    # Domain-match guard: reject if the place's website isn't this company's site.
-    place_host = _host(it.get("website") or "")
-    if not company_host or not place_host or company_host != place_host:
-        log.info(f"  Apify Places result rejected (domain {place_host} != {company_host})")
+    if not _accept_place(company_host, items[0]):
+        log.info(f"  Apify Places result rejected (domain mismatch) for '{query}'")
         return None
-
     with _lock:
         stats.apify_hits += 1
-    return {
-        "address": _norm(it.get("street")),
-        "city":    _norm(it.get("city")),
-        "state":   _norm(it.get("state")),
-        "zip":     _norm(it.get("postalCode")),
-        "phone":   _norm(it.get("phone")),
-        "country": _norm(it.get("countryCode")) or "US",
-    }
+    return _place_to_fields(items[0])
+
+def prefetch_apify(companies) -> None:
+    """
+    BULK Apify resolution. Builds one query per company that's missing address OR phone,
+    runs the actor in chunks of APIFY_BATCH_SIZE (one cold-start per ~500 lookups), maps
+    each returned place back to its company via the echoed `searchString`, applies the
+    domain-match guard, and caches {company_id: fields|None} in _APIFY_CACHE.
+
+    Honors MAX_APIFY_CALLS as a cap on the number of companies QUERIED (≈ places billed).
+    Safe no-op if Apify is unavailable/disabled.
+    """
+    client = _get_apify()
+    if client is None or not ENABLE_APIFY:
+        return
+
+    # Select companies needing Apify and build their queries (dedupe identical strings).
+    query_to_cids: dict[str, list[str]] = {}
+    cid_host: dict[str, str] = {}
+    for c in companies:
+        p = c.properties
+        needs = _blank(p, "address") or _blank(p, "phone")
+        if not needs:
+            continue
+        name = p.get("name") or ""
+        site = normalize_website(p.get("website") or p.get("domain", ""))
+        q = _build_place_query(name, p.get("city") or p.get("state"), None)
+        if not q or not site:
+            continue
+        query_to_cids.setdefault(q, []).append(c.id)
+        cid_host[c.id] = _host(site)
+
+    queries = list(query_to_cids.keys())
+    if MAX_APIFY_CALLS is not None:
+        queries = queries[:MAX_APIFY_CALLS]
+    if not queries:
+        log.info("Apify prefetch: no companies need a lookup")
+        return
+
+    log.info(f"Apify prefetch: {len(queries)} queries in chunks of {APIFY_BATCH_SIZE}")
+    for start in range(0, len(queries), APIFY_BATCH_SIZE):
+        chunk = queries[start:start + APIFY_BATCH_SIZE]
+        try:
+            run = client.actor(APIFY_PLACES_ACTOR).call(run_input={
+                "searchStringsArray": chunk,
+                "maxCrawledPlacesPerSearch": 1,
+                "language": "en",
+            })
+            with _lock:
+                stats.apify_calls += len(chunk)
+            ds_id = getattr(run, "default_dataset_id", None)
+            if ds_id is None and isinstance(run, dict):
+                ds_id = run.get("defaultDatasetId")
+            items = list(client.dataset(ds_id).iterate_items())
+        except Exception as e:
+            log.warning(f"Apify batch failed (chunk @ {start}): {e}")
+            continue
+
+        # Map each place back to its company(ies) by the echoed searchString.
+        by_query: dict[str, dict] = {}
+        for it in items:
+            ss = (it.get("searchString") or "").strip()
+            if ss and ss not in by_query:
+                by_query[ss] = it
+        for q in chunk:
+            place = by_query.get(q)
+            for cid in query_to_cids.get(q, []):
+                if place and _accept_place(cid_host.get(cid, ""), place):
+                    _APIFY_CACHE[cid] = _place_to_fields(place)
+                    with _lock:
+                        stats.apify_hits += 1
+                else:
+                    _APIFY_CACHE[cid] = None
+        log.info(f"  Apify prefetch progress: {min(start + APIFY_BATCH_SIZE, len(queries))}/{len(queries)}")
 
 # ── CORE ENRICHMENT ───────────────────────────────────────────────────────────
 def normalize_website(website: str) -> str:
@@ -719,6 +960,44 @@ def _apply_derived(updates: dict, props: dict, state_val: str, country_val: str)
             cd = to_country_dropdown(country_val)
             if cd:
                 updates["country_dropdown"] = cd
+
+def _infer_country(state: str, country: str) -> str:
+    """
+    Resolve country WITHOUT guessing 'US' for international dealers (the all-domains
+    scope includes UK/AU/etc). Priority: an explicit country we can normalize → its
+    ISO/name; else infer from the state (US state → 'US', Ontario → 'CA'); else blank.
+    Returns a value suitable for the free-text `country` field / dropdown derivation.
+    """
+    if country and to_country_dropdown(country):
+        return country
+    ab = _state_to_abbrev(state)
+    if ab == "ON":
+        return "Canada"
+    if ab:  # any other resolved abbrev is a US state
+        return "US"
+    return country or ""  # keep an unrecognized explicit value; else blank (no US guess)
+
+def _apply_address_fields(updates: dict, address: str, city: str, state: str,
+                          zip_: str, country: str):
+    """
+    Write scraped address fields into `updates` with balanced validation:
+    keep address/state as-is (state is enum-guarded downstream), drop a city that looks
+    like an artifact and a zip that isn't a valid US code. Country is inferred (never
+    blindly defaulted to US) so international dealers don't get mislabeled.
+    """
+    if address:
+        updates["address"] = address
+    cc = clean_city(city)
+    if cc:
+        updates["city"] = cc
+    if state:
+        updates["state"] = state
+    vz = valid_zip(zip_)
+    if vz:
+        updates["zip"] = vz
+    ctry = _infer_country(state, country)
+    if ctry:
+        updates["country"] = ctry
 
 def enrich_company(company) -> dict | None:
     props   = company.properties
@@ -769,13 +1048,8 @@ def enrich_company(company) -> dict | None:
 
             cand, technique = best_address_on_page(soup)
             if cand and cand.get("address"):
-                updates.update({
-                    "address":          cand["address"],
-                    "city":             cand["city"],
-                    "state":            cand["state"],
-                    "country":          cand.get("country") or "US",
-                    "zip":              cand["zip"],
-                })
+                _apply_address_fields(updates, cand["address"], cand["city"],
+                                      cand["state"], cand["zip"], cand.get("country") or "US")
                 if cand.get("boardline_number"):
                     phone_val = phone_val or cand["boardline_number"]
                 found_on_page = path or "/"
@@ -784,45 +1058,42 @@ def enrich_company(company) -> dict | None:
                 if updates.get("hs_logo_url"):
                     break
 
-        # ── Firecrawl fallback: only when we still lack a street address
-        if "address" in missing_scrape and not updates.get("address"):
-            fc_data, source_url = firecrawl_map_then_extract(website)
-            if fc_data.get("street_address"):
-                updates.update({
-                    "address": fc_data.get("street_address", ""),
-                    "city":    fc_data.get("city", ""),
-                    "state":   fc_data.get("state", ""),
-                    "country": fc_data.get("country") or "US",
-                    "zip":     fc_data.get("zip", ""),
-                })
-                found_on_page = source_url
-                found_via = "firecrawl"
-                log.info(f"  Address via firecrawl on {source_url}")
-            if fc_data.get("phone"):
-                phone_val = phone_val or fc_data["phone"]
-
-        # ── Apify Google Places fallback: when address OR phone still missing
+        # ── Apify-FIRST: it's cheaper + faster than Firecrawl and bulk runs have already
+        # pre-resolved it into _APIFY_CACHE. Consume that (or do a live lookup for
+        # calibration/--ids) before paying for Firecrawl. (budget-gated)
         need_addr  = "address" in missing_scrape and not updates.get("address")
         need_phone = "phone" in missing and not phone_val
-        if need_addr or need_phone:
-            name = props.get("name") or ""
-            pl = apify_places_lookup(name, website,
-                                     updates.get("city") or props.get("city"),
-                                     updates.get("state") or props.get("state"))
+        if (need_addr or need_phone) and _apify_budget_left():
+            if company.id in _APIFY_CACHE:
+                pl = _APIFY_CACHE[company.id]
+            else:
+                name = props.get("name") or ""
+                pl = apify_places_lookup(name, website,
+                                         updates.get("city") or props.get("city"),
+                                         updates.get("state") or props.get("state"))
             if pl:
                 if need_addr and pl.get("address"):
-                    updates.update({
-                        "address": pl.get("address", ""),
-                        "city":    pl.get("city", ""),
-                        "state":   pl.get("state", ""),
-                        "country": pl.get("country") or "US",
-                        "zip":     pl.get("zip", ""),
-                    })
+                    _apply_address_fields(updates, pl.get("address", ""), pl.get("city", ""),
+                                          pl.get("state", ""), pl.get("zip", ""),
+                                          pl.get("country") or "US")
                     found_on_page = found_on_page or "google_places"
                     found_via = found_via or "apify_places"
                     log.info("  Address via apify_places")
                 if pl.get("phone"):
                     phone_val = phone_val or pl["phone"]
+
+        # ── Firecrawl fallback: only for the residual Apify couldn't resolve (budget-gated)
+        if "address" in missing_scrape and not updates.get("address") and _fc_budget_left():
+            fc_data, source_url = firecrawl_map_then_extract(website)
+            if fc_data.get("street_address"):
+                _apply_address_fields(updates, fc_data.get("street_address", ""),
+                                      fc_data.get("city", ""), fc_data.get("state", ""),
+                                      fc_data.get("zip", ""), fc_data.get("country") or "US")
+                found_on_page = source_url
+                found_via = "firecrawl"
+                log.info(f"  Address via firecrawl on {source_url}")
+            if fc_data.get("phone"):
+                phone_val = phone_val or fc_data["phone"]
 
     # ── Step 3: re-derive enums from any newly scraped state/country
     _apply_derived(updates,
@@ -830,8 +1101,9 @@ def enrich_company(company) -> dict | None:
                    updates.get("state") or props.get("state"),
                    updates.get("country") or props.get("country"))
 
-    # ── Phone: write the formatted string to `phone` (HubSpot string field) and keep
-    # the legacy numeric `boardline_number`. Write-back casts boardline_number to int.
+    # ── Phone: validate (10-digit US/CA), write the formatted string to `phone` and
+    # keep the legacy numeric `boardline_number`. Write-back casts boardline_number to int.
+    phone_val = valid_phone(phone_val) if phone_val else None
     if phone_val:
         updates["phone"] = phone_val
         updates["boardline_number"] = phone_val
@@ -975,69 +1247,105 @@ def print_summary(filter_label: str, total_in_scope: int | None, done_count: int
 REPORT_FIELDS = ["address", "city", "zip", "phone",
                  "state_drop_down", "country_dropdown", "coast"]
 
-def _report_filter_group(field: str | None = None) -> FilterGroup:
-    """Base in-scope universe (both dealership types), optionally AND a field-present check."""
-    filters = [
+def _report_base_filters(scope: str) -> list:
+    """
+    Universe filters for the report.
+      scope="all-domains" → domain known (147k)
+      scope="dealership"  → Relevant + domain + type IN [Independent, Franchise]
+    Counts use resp.total which is accurate above 10k, so no id-seek needed here.
+    """
+    if scope == "all-domains":
+        return [Filter(property_name="domain", operator="HAS_PROPERTY")]
+    return [
         Filter(property_name="website_status",     operator="EQ", value="Relevant"),
         Filter(property_name="domain",             operator="HAS_PROPERTY"),
         Filter(property_name="type_of_dealership", operator="IN",
                values=["Independent", "Franchise"]),
     ]
-    if field:
-        filters.append(Filter(property_name=field, operator="HAS_PROPERTY"))
-    return FilterGroup(filters=filters)
 
-def _count_search(group: FilterGroup) -> int:
-    req = PublicObjectSearchRequest(filter_groups=[group], properties=["domain"], limit=1)
-    return hs_client.crm.companies.search_api.do_search(
-        public_object_search_request=req).total
-
-def report_fill_rates():
-    """Print per-field fill rate over the in-scope universe — the leadership deliverable."""
-    total = _count_search(_report_filter_group())
+def report_fill_rates(scope: str = "dealership"):
+    """Print per-field fill rate over the chosen universe — the leadership deliverable."""
+    base = _report_base_filters(scope)
+    total = count_companies(base)
     denom = total or 1
-    print(f"\n═══ Fill-rate report — in-scope universe: {total} companies ═══")
+    print(f"\n═══ Fill-rate report — scope={scope}: {total} companies ═══")
     print(f"{'field':<20}{'filled':>10}{'fill %':>10}")
     for field in REPORT_FIELDS:
-        filled = _count_search(_report_filter_group(field))
+        filled = count_companies(base + [Filter(property_name=field, operator="HAS_PROPERTY")])
         print(f"{field:<20}{filled:>10}{(filled / denom) * 100:>9.2f}%")
         time.sleep(0.2)  # gentle on the Search API
     print("══════════════════════════════════════════════════════")
 
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 def main():
+    global ENABLE_FIRECRAWL, ENABLE_APIFY, MAX_FC_CREDITS, MAX_APIFY_CALLS
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--dealership", choices=["independent", "franchise"], default=None,
-                        help="Filter by type_of_dealership")
+                        help="Scope to a single type_of_dealership (Relevant + domain known)")
+    parser.add_argument("--scope", choices=["all-domains", "relevant"], default=None,
+                        help="Universe: 'all-domains' = every domain-known company (~147k, FREE pass); "
+                             "'relevant' = website_status=Relevant + domain (~74.8k, PAID pass)")
+    parser.add_argument("--phase", choices=["free", "paid", "all"], default="all",
+                        help="free = no paid fallbacks; paid/all = Firecrawl+Apify enabled (subject to caps)")
+    parser.add_argument("--max-fc-credits", type=int, default=None,
+                        help="Stop firing Firecrawl after this many credits this run")
+    parser.add_argument("--max-apify-calls", type=int, default=None,
+                        help="Stop firing Apify after this many lookups this run")
     parser.add_argument("--count-only", action="store_true",
-                        help="Just report how many companies match the filter, then exit")
+                        help="Just report how many companies match the scope, then exit")
     parser.add_argument("--report", action="store_true",
-                        help="Print per-field fill rates over the in-scope universe, then exit")
+                        help="Print per-field fill rates, then exit")
+    parser.add_argument("--report-scope", choices=["dealership", "all-domains"],
+                        default="dealership", help="Universe for --report (default dealership)")
     parser.add_argument("--limit", type=int, default=None,
                         help="Max companies to process (smoke testing)")
+    parser.add_argument("--workers", type=int, default=None,
+                        help=f"Concurrent workers (default {MAX_WORKERS}); raise for the free pass")
     parser.add_argument("--ids", nargs="+", default=None,
-                        help="Specific company IDs to process (overrides --dealership)")
+                        help="Specific company IDs to process (overrides scope)")
     args = parser.parse_args()
 
-    # ── Report mode (no dealership/ids required)
+    # ── Report mode (no scope/ids required)
     if args.report:
-        report_fill_rates()
+        report_fill_rates(args.report_scope)
         return
 
-    if not args.dealership and not args.ids:
-        parser.error("Must provide either --dealership or --ids")
+    # ── Apply phase + cost caps to the runtime paid tiers
+    if args.phase == "free":
+        ENABLE_FIRECRAWL = False
+        ENABLE_APIFY = False
+    MAX_FC_CREDITS  = args.max_fc_credits
+    MAX_APIFY_CALLS = args.max_apify_calls
+    log.info(f"Phase={args.phase} | Firecrawl={ENABLE_FIRECRAWL} (cap={MAX_FC_CREDITS}) | "
+             f"Apify={ENABLE_APIFY} (cap={MAX_APIFY_CALLS})")
+
+    if not args.dealership and not args.scope and not args.ids:
+        parser.error("Must provide one of --dealership, --scope, or --ids")
 
     # Map CLI lowercase to the HubSpot enum value
     type_map = {"independent": "Independent", "franchise": "Franchise"}
     dealership_value = type_map.get(args.dealership) if args.dealership else None
 
+    # Resolve the universe filters (id-seek fetch handles >10k)
+    if args.scope == "all-domains":
+        base_filters = _scope_filters("all-domains")
+        filter_label = "all-domains (domain known)"
+    elif args.scope == "relevant":
+        base_filters = _scope_filters("relevant")
+        filter_label = "relevant (website_status=Relevant, domain known)"
+    elif dealership_value:
+        base_filters = _scope_filters("dealership", dealership_value)
+        filter_label = f"{dealership_value} (Relevant, domain known)"
+    else:
+        base_filters = None  # --ids path
+
     # ── Count-only mode
     if args.count_only:
-        if not dealership_value:
-            parser.error("--count-only requires --dealership")
-        total = count_filtered_companies(dealership_value)
-        print(f"\n{dealership_value} companies matching filter "
-              f"(website_status=Relevant, domain known): {total}\n")
+        if base_filters is None:
+            parser.error("--count-only requires --dealership or --scope")
+        total = count_companies(base_filters)
+        print(f"\nCompanies matching {filter_label}: {total}\n")
         return
 
     done = load_progress()
@@ -1049,16 +1357,21 @@ def main():
         total_in_scope = None
         filter_label = f"IDs ({len(args.ids)})"
     else:
-        total_in_scope = count_filtered_companies(dealership_value)
+        total_in_scope = count_companies(base_filters)
         max_fetch = args.limit * 3 if args.limit else None  # overshoot for skipped/done filtering
-        companies = fetch_filtered_companies(dealership_value, max_fetch=max_fetch)
+        companies = fetch_companies(base_filters, max_fetch=max_fetch)
         to_process = [c for c in companies if c.id not in done]
         if args.limit:
             to_process = to_process[:args.limit]
-        filter_label = f"{dealership_value} (website_status=Relevant, domain known)"
 
     skipped_count = len(done)
     log.info(f"To process: {len(to_process)} | Already done: {skipped_count} | In scope: {total_in_scope}")
+
+    # ── Bulk Apify prefetch (batched) — only when Apify is enabled and we're processing
+    # more than a handful of companies. Pre-resolves address/phone into _APIFY_CACHE so
+    # the per-company workers do a cache lookup instead of one actor run each.
+    if ENABLE_APIFY and _get_apify() is not None and len(to_process) > 5:
+        prefetch_apify(to_process)
 
     def process_one(company) -> str:
         """Worker: enrich one company, write to Supabase + HubSpot, return its ID."""
@@ -1086,8 +1399,11 @@ def main():
                 stats.errors += 1
         return cid
 
-    # ── Concurrent processing loop (MAX_WORKERS parallel threads)
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+    # ── Concurrent processing loop (workers parallel threads; paid tiers stay
+    # semaphore-limited regardless, so raising workers mainly speeds the free pass)
+    workers = args.workers or MAX_WORKERS
+    log.info(f"Processing with {workers} workers")
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(process_one, c): c for c in to_process}
         for completed_count, future in enumerate(as_completed(futures), start=1):
             cid = future.result()
